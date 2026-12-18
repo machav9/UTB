@@ -1,0 +1,23 @@
+﻿dimension,peso_dimension_pct,campo,prioridad,presentes_de_25,regla
+Presión de dengue,25,observado_100mil_ref2025,Mayor,19,Usar una ventana por escenario. Nunca sumar observado y previsto.
+Presión de dengue,25,previsto_100mil_ref2025,Mayor,18,Usar una ventana por escenario. Nunca sumar observado y previsto.
+Carga de TB,15,diagnostico_2025,Mayor,24,"Tasa registrada, condicionada por detección."
+Desempeño de TB,20,captacion_2025,Menor,20,Nivel y cambio son alternativas. Evitar contar dos veces la misma actividad.
+Desempeño de TB,20,examen_2025,Menor,24,Nivel y cambio son alternativas. Evitar contar dos veces la misma actividad.
+Desempeño de TB,20,contactos_2025,Menor,25,Nivel y cambio son alternativas. Evitar contar dos veces la misma actividad.
+Desempeño de TB,20,delta_captacion_pp,Menor,19,Nivel y cambio son alternativas. Evitar contar dos veces la misma actividad.
+Desempeño de TB,20,delta_examen_pp,Menor,24,Nivel y cambio son alternativas. Evitar contar dos veces la misma actividad.
+Desempeño de TB,20,delta_contactos_pp,Menor,25,Nivel y cambio son alternativas. Evitar contar dos veces la misma actividad.
+Capacidad sanitaria,15,medicos_10mil_ref2025,Menor,24,"Personal de primer nivel, no horas exclusivas de TB."
+Capacidad sanitaria,15,enfermeros_10mil_ref2025,Menor,24,"Personal de primer nivel, no horas exclusivas de TB."
+Vulnerabilidad social,10,hacinamiento_2025,Mayor,25,Revisar solapamiento. NBI incluye hacinamiento.
+Vulnerabilidad social,10,pobreza_2025,Mayor,25,Revisar solapamiento. NBI incluye hacinamiento.
+Vulnerabilidad social,10,extrema_2025,Mayor,25,Revisar solapamiento. NBI incluye hacinamiento.
+Vulnerabilidad social,10,nbi_2025,Mayor,25,Revisar solapamiento. NBI incluye hacinamiento.
+Nutrición,5,delgadez_2025,"Mayor, experimental",25,Todos los CV superan el 15 %. Excluir del puntaje principal hasta validar precisión.
+Exposición ambiental,10,inundacion_min_pct_2023,Mayor,25,"Alternar supuestos, sin sumar mínimos y máximos."
+Exposición ambiental,10,inundacion_max_pct_2023,Mayor,25,"Alternar supuestos, sin sumar mínimos y máximos."
+Exposición ambiental,10,inundacion_pct_solo_clasificados_2023,Mayor,25,"Alternar supuestos, sin sumar mínimos y máximos."
+Exposición ambiental,10,movimientos_min_pct_2023,Mayor,25,"Alternar supuestos, sin sumar mínimos y máximos."
+Exposición ambiental,10,movimientos_max_pct_2023,Mayor,25,"Alternar supuestos, sin sumar mínimos y máximos."
+Exposición ambiental,10,movimientos_pct_solo_clasificados_2023,Mayor,25,"Alternar supuestos, sin sumar mínimos y máximos."

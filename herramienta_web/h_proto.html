@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8c1d2c">
+<title>Prototipo · Continuidad de TB</title>
+<style>
+:root{--wine:#8c1d2c;--ink:#23222a;--mute:#55525e;--bg:#f4f2f3;--line:#8b8792;--soft:#e4e1e6;--rose:#f8e9eb;--amber:#fdf2da;--focus:#0b57d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:100%/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.2;margin:0 0 .6rem}h1{font-size:clamp(1.2rem,4.5vw,1.75rem);margin:0}h2{font-size:1.25rem;color:var(--wine)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:.6rem 1rem;z-index:20}
+header{background:var(--wine);color:#fff;padding:.8rem 1rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+header p{margin:.15rem 0 0;font-size:.875rem}header :focus-visible{outline-color:#fff}
+button,select,summary{font:inherit;min-height:44px}
+button,select{border:1px solid var(--wine);border-radius:8px;background:#fff;color:var(--wine);padding:.4rem .9rem;cursor:pointer}
+button[aria-pressed=true],button.primary{background:var(--wine);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+header button{flex:none;border-color:#fff}header .acts{margin:0;justify-content:flex-end}
+.bar{background:#fff;border-bottom:1px solid var(--soft);padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:end}
+.bar label,.bar .lab{display:block;font-size:.8rem;font-weight:600;color:var(--mute)}.seg{display:flex;flex-wrap:wrap;gap:.3rem}.bar select{min-width:13rem;max-width:100%;color:var(--ink)}
+#status{margin:0;padding:.45rem 1rem;background:var(--amber);font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex}
+nav button{flex:1;border:0;border-radius:0;padding:.4rem .2rem;font-size:.9rem;border-bottom:4px solid transparent;min-width:0;color:var(--ink)}
+nav button[aria-current=true]{background:var(--rose);color:var(--wine);border-bottom-color:var(--wine);font-weight:700}
+main{display:grid;gap:.8rem;padding:.8rem;max-width:1500px;margin:auto;grid-template-columns:minmax(0,1fr)}
+section{background:#fff;border-radius:12px;padding:1rem;min-width:0;scroll-margin-top:4rem}
+.mute{color:var(--mute);font-size:.875rem}.note{background:var(--amber);border-radius:8px;padding:.7rem .9rem}
+@media(max-width:699px){main section{display:none}main section.on{display:block}}
+@media(max-width:699px){.bar{gap:.4rem .6rem;padding:.5rem .8rem}.bar>div:nth-child(2){flex:1;min-width:11rem}.bar select{width:100%;min-width:0}header p{font-size:.75rem}}
+@media(min-width:700px){nav{display:none}main{grid-template-columns:repeat(2,minmax(0,1fr))}#v-tb,#v-det,#v-serie,#v-pesos{grid-column:1/-1}}@media(min-width:700px) and (max-width:1099px){#v-pesos{order:1}}
+@media(min-width:1100px){main{grid-template-columns:17rem minmax(0,1fr) minmax(0,1.1fr)}#v-pesos{grid-column:1;grid-row:1/span 4;align-self:start}#v-rank{grid-column:2;grid-row:1}#v-map{grid-column:3;grid-row:1}#v-tb,#v-det,#v-serie{grid-column:2/-1}}
+input[type=range]{width:100%;height:44px;accent-color:var(--wine);margin:0}
+.sl{display:flex;justify-content:space-between;gap:.5rem;font-weight:600;margin-top:.5rem}.sl span:last-child{font-weight:400;color:var(--mute);white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+ol.list{list-style:none;margin:0;padding:0}
+.row{width:100%;display:grid;grid-template-columns:2rem minmax(0,9rem) minmax(0,1fr) 3.2rem;gap:.5rem;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--soft);border-radius:0;color:var(--ink);padding:.3rem .4rem}
+.row[aria-current=true]{background:var(--rose);box-shadow:inset 4px 0 var(--wine);font-weight:700}
+.rail{display:block;background:var(--soft);height:.6rem;border-radius:6px}.rail i{display:block;height:100%;background:var(--wine);border-radius:6px}
+.map{display:block;width:100%;max-height:70vh}.map path{stroke:#55202a;stroke-width:.5;cursor:pointer}.map path.sel{stroke:#000;stroke-width:2.4}.map path:focus-visible{outline:0;stroke:var(--focus);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;padding:0;margin:.5rem 0;list-style:none;font-size:.85rem}.legend i{display:inline-block;width:.9rem;height:.9rem;border:1px solid #55202a;margin-right:.3rem;vertical-align:-2px}
+.none{background:repeating-linear-gradient(45deg,#d4d3da 0 3px,#77757f 3px 4px)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:.45rem .4rem;border-bottom:1px solid var(--soft);text-align:right}th:first-child,td:first-child{text-align:left}tbody th{font-weight:400}
+summary{cursor:pointer;color:var(--wine);font-weight:600;padding:.6rem 0}
+dialog{border:0;border-radius:12px;padding:1.2rem;width:min(40rem,calc(100vw - 1.5rem));max-height:90vh}dialog::backdrop{background:rgba(0,0,0,.55)}dt{font-weight:700;margin-top:.6rem}dd{margin:0}
+.chart{width:100%;height:auto;display:block}
+footer{padding:.5rem 1rem 1.5rem;max-width:1500px;margin:auto}
+.big{font-size:1.15rem;font-weight:700;margin:.2rem 0 .6rem}
+#ahp input[type=text]{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:.5rem;min-height:44px}
+#ahp label{display:block;font-weight:600}.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.6rem;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--soft)}.par label{font-weight:400!important}.par select{width:100%;color:var(--ink)}.par.rev{background:var(--amber)}
+.top{display:flex;justify-content:space-between;gap:1rem;align-items:start}
+@media(max-width:560px){.par{grid-template-columns:minmax(0,1fr)}}
+body[data-mode=m] .s,body[data-mode=s] .m{display:none!important}
+nav button{line-height:1.15;font-size:.82rem}@media(min-width:420px){nav button{font-size:.9rem}}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 6rem 4.2rem;gap:.35rem .6rem;align-items:center;max-width:34rem}.wgrid input,.opts select,.opts input{width:100%;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem 1rem;margin:.5rem 0}.opts label{font-weight:600;font-size:.85rem;color:var(--mute);display:block}
+.mx{min-width:44rem}.mx th,.mx td{text-align:center;padding:.3rem .25rem}.mx thead th{font-size:.8rem}.mx tbody th{text-align:left;position:sticky;left:0;background:#fff;min-width:8.5rem}.mx select{min-height:40px;width:4.3rem;padding:.2rem}.mx .dg{background:var(--soft);font-weight:700}.mx .rc{background:#f1eff2;color:var(--mute)}.mx .pw{font-weight:700;color:var(--wine)}.mx td.rev{background:var(--amber)}
+.stk{display:flex;height:1rem;border-radius:6px;overflow:hidden;background:var(--soft);margin:.4rem 0 .8rem}.stk span{display:block;height:100%}.dot{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.4rem}
+.link{border:0;background:none;color:var(--wine);text-decoration:underline;padding:0;min-height:0;text-align:left}
+.msg{border-bottom:1px solid var(--soft);padding:.5rem 0}.msg .q{font-weight:700}.ans table{margin:.4rem 0}.ans p{margin:.4rem 0}
+#chat,#ahp{width:min(62rem,calc(100vw - 1rem))}#chat textarea,#ahp textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:.5rem}
+.sug{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.sug button{font-size:.85rem}
+{{METO_CSS}}
+@media print{nav,.bar,.acts,header button,#v-pesos,.skip{display:none!important}main{display:block}main section{display:block!important;margin-bottom:1rem}body{background:#fff}header{color:var(--wine);background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+ <div><h1>¿Dónde proteger la atención de TB?</h1><p>Perú · dengue y tuberculosis · datos del SIGTB · corte diciembre 2026</p></div>
+ <div class="acts"><button id="exp" aria-haspopup="dialog">Expertos (AHP)</button><button id="chb" aria-haspopup="dialog">Asistente</button><button id="help" aria-haspopup="dialog">Ayuda</button></div>
+</header>
+
+<div class="bar">
+ <div><span class="lab" id="lv">Versión</span><div class="seg" role="group" aria-labelledby="lv"><button id="ms" aria-pressed="true">Simplificada</button><button id="mm" aria-pressed="false">Metodológica</button></div></div>
+ <div class="s"><span class="lab" id="lh">Periodo de dengue</span><div class="seg" role="group" aria-labelledby="lh">
+  <button id="bo" aria-pressed="true">Observado</button><button id="bp" aria-pressed="false">Pronóstico</button></div></div>
+ <div class="s"><label for="dep">Departamento</label><select id="dep"></select></div>
+ <div class="seg s"><button id="undo" disabled>Deshacer</button><button id="share">Copiar enlace</button></div>
+</div>
+{{METO_BAR}}
+<p id="status" role="status" aria-live="polite">Cargando…</p>
+
+<nav aria-label="Secciones">
+ <button class="s" data-v="v-resp" aria-current="true">Respuestas</button><button class="s" data-v="v-rank">Ranking</button><button class="s" data-v="v-map">Mapa</button><button class="s" data-v="v-tb">Dengue-TB</button><button class="s" data-v="v-det">Ficha</button><button class="s" data-v="v-serie">Serie</button><button class="s" data-v="v-pesos">Pesos</button><button class="m" data-v="m-prior" aria-current="true">Prioridad</button><button class="m" data-v="m-conf">Expertos</button><button class="m" data-v="m-map">Mapa</button><button class="m" data-v="m-dis">Distritos</button><button class="m" data-v="m-its">Desplazamiento</button><button class="m" data-v="m-pri">Priorización</button><button class="m" data-v="m-den">Dengue</button><button class="m" data-v="m-tb">Tuberculosis</button><button class="m" data-v="m-val">Validación</button><button class="m" data-v="m-chat">Chat</button><button class="m" data-v="m-eq">Equipo</button><button class="m" data-v="m-fue">Fuentes</button>
+</nav>
+
+<main id="main" tabindex="-1">
+ <section class="s" id="v-pesos" aria-labelledby="h-pesos">
+  <h2 id="h-pesos">Peso de cada criterio</h2>
+  <p class="mute">Mueva un control para ver cómo cambia la prioridad. El porcentaje es el peso efectivo.</p>
+  <div id="w"></div>
+  <div class="acts"><button id="reset">Pesos iniciales</button><button id="eq">Todos iguales</button></div>
+  <div class="acts"><button class="primary" id="exp2" aria-haspopup="dialog">Ponderar como experto</button></div>
+ </section>
+ <section class="s" id="v-rank" aria-labelledby="h-rank">
+  <h2 id="h-rank">Ranking de prioridad</h2><p class="mute" id="count"></p><ol class="list" id="rank"></ol>
+  <details id="nodata"><summary></summary><ol class="list"></ol></details>
+  <div class="acts"><button id="csv">Descargar tabla (CSV)</button><button id="print">Imprimir</button></div>
+ </section>
+ <section class="s" id="v-map" aria-labelledby="h-map">
+  <h2 id="h-map">Mapa</h2><div id="map"></div>
+  <ul class="legend" aria-label="Leyenda del puntaje">
+   <li><i style="background:#751229"></i>65 o más</li><li><i style="background:#bd493b"></i>55–64</li><li><i style="background:#eca129"></i>45–54</li><li><i style="background:#f6c977"></i>30–44</li><li><i style="background:#ffeac1"></i>menos de 30</li><li><i class="none"></i>sin datos</li></ul>
+  <p class="mute">Toque un departamento para ver su ficha. Sin datos no significa riesgo bajo.</p>
+ </section>
+ <section class="s" id="v-tb" aria-labelledby="h-tb">
+  <h2 id="h-tb">¿Cuánto desplazó el dengue a las actividades de TB?</h2>
+  <p class="big">No se detectó un desplazamiento medible por departamento.</p>
+  <p class="mute">Cambio estimado cada vez que la incidencia de dengue se duplica. Un valor negativo sería una caída de la actividad de TB.</p>
+  <div id="efecto"></div>
+  <p class="note">Todos los intervalos incluyen el cero: los datos son compatibles con una caída pequeña, con ningún cambio o con un aumento. Esto no prueba que no haya ocurrido en un establecimiento o distrito, y no es un efecto causal.</p>
+  <details><summary>Cómo se estimó</summary><p>Anual: departamento y año, 2018-2025, controlando las diferencias fijas entre departamentos y entre años. Mensual: sintomáticos identificados por departamento y mes, 2018-2019 y 2023-2025. SIGTB obtenido por acceso a información pública; 2025 es preliminar; contactos de la base anterior. Son promedios nacionales: no estiman cuánto pasó en un departamento concreto.</p></details>
+ </section>
+ <section class="s" id="v-det" aria-labelledby="dn"><h2 id="dn" tabindex="-1"></h2><div id="det"></div><div class="acts"><button id="back">Volver al ranking</button></div></section>
+ <section class="s" id="v-serie" aria-labelledby="h-serie">
+  <h2 id="h-serie">Evolución mensual</h2>
+  <div class="seg" role="group" aria-label="Indicador de la gráfica">
+   <button data-k="sri" aria-pressed="true">Sintomáticos identificados</button><button data-k="cap" aria-pressed="false">Captación por 100 atenciones</button><button data-k="cas" aria-pressed="false">Casos de TB</button></div>
+  <div id="serie"></div>
+ </section>
+
+ {{METO_HTML}}
+</main>
+<footer class="mute">El puntaje es una prioridad relativa, no una probabilidad. Prototipo en evaluación: no usar para decidir sin revisar las fuentes con la DPCTB. 2025 es preliminar. Tasas con proyecciones de población por distrito (TB: 2025; dengue y personal: 2026); la de Tumbes está pendiente de validar. Grupo 4.</footer>
+
+<dialog id="dlg" aria-labelledby="h-help">
+ <h2 id="h-help" tabindex="-1" autofocus>Cómo usar esta herramienta</h2>
+ <ol><li>Elija el periodo de dengue: observado o pronóstico.</li><li>Revise el ranking o el mapa.</li><li>Toque un departamento para ver por qué tiene ese puntaje.</li><li>Si quiere, cambie los pesos. Puede deshacer en cualquier momento.</li><li>Si es experto, abra «Expertos (AHP)» para proponer sus pesos en una matriz.</li><li>«Metodológica» reúne todas las pestañas del monitor completo (prioridad, expertos, mapa con capas, dengue, tuberculosis, validación, chat, equipo y fuentes); «Asistente» responde preguntas sobre lo que ve.</li></ol>
+ <dl>
+  <dt>Puntaje (0 a 100)</dt><dd>Suma ponderada de siete criterios. Más alto significa más prioridad frente a los demás departamentos evaluables.</dd>
+  <dt>Entre los cinco primeros (%)</dt><dd>En cuántas de 5 000 pruebas con otros pesos sigue en el top 5. Mide estabilidad, no riesgo.</dd>
+  <dt>Sintomático respiratorio</dt><dd>Persona con tos y flema por 15 días o más; detectarla es el primer paso del diagnóstico de TB.</dd>
+  <dt>Captación</dt><dd>Sintomáticos identificados por cada 100 atenciones a mayores de 15 años.</dd>
+  <dt>Razón de consistencia</dt><dd>Indica si las comparaciones de un experto no se contradicen. Debe ser 0,10 o menos. No mide si los pesos son correctos.</dd>
+  <dt>Sin datos</dt><dd>Falta algún indicador; la ficha dice cuál. No se reemplaza por cero.</dd>
+  <dt>Atajos de teclado</dt><dd>O: observado · P: pronóstico · D: elegir departamento · Ctrl+Z: deshacer · ?: esta ayuda · Esc: cerrar.</dd>
+ </dl>
+ <p class="acts"><button class="primary" id="close">Entendido</button></p>
+</dialog>
+<dialog id="ahp" aria-labelledby="h-ahp">
+ <div class="top"><h2 id="h-ahp" tabindex="-1" autofocus>Ponderación de expertos · AHP de Saaty</h2><button id="ahpx">Cerrar</button></div>
+ <p>Tres pasos: cada experto llena su matriz de comparación, el grupo se pondera con el promedio y luego se simulan 5 000 combinaciones de pesos para ver cómo queda el ranking de departamentos.</p>
+ <h3>1. Matriz de comparación de un experto</h3>
+ <label for="alias">Nombre o alias del experto</label><input type="text" id="alias" maxlength="40" autocomplete="off">
+ <p class="mute">Lea cada fila frente a cada columna y elija cuánto más importa el criterio de la fila: 1 igual, 3 moderada, 5 fuerte, 7 muy fuerte, 9 extrema; 1/3, 1/5, 1/7, 1/9 si importa menos. Las celdas grises se completan solas.</p>
+ <div class="scroll" id="matriz"></div>
+ <p id="rc" class="note" role="status"></p>
+ <div class="acts"><button id="igual">Igualar todo</button><button class="primary" id="guardar">Guardar mi ponderación</button><button id="codigo">Copiar mi código</button></div>
+ <label for="micod" class="mute">Su código, para enviarlo al coordinador</label><input type="text" id="micod" readonly>
+ <h3>2. Tabla de expertos y ponderación del grupo</h3>
+ <p class="mute">Cada experto guarda su matriz en este equipo, o envía su código y el coordinador lo pega aquí. El peso del grupo es el promedio de los pesos de cada experto. Nada se envía automáticamente.</p>
+ <label for="pegar">Códigos recibidos, uno por línea</label><textarea id="pegar" rows="2"></textarea>
+ <div class="acts"><button id="agregar">Agregar códigos</button></div>
+ <div id="grupo"></div>
+ <h3>3. Simulación Montecarlo y ranking</h3>
+ <div class="opts"><div><label for="sN">Simulaciones</label><select id="sN"><option>1000</option><option selected>5000</option><option>10000</option></select></div>
+ <div><label for="sspan">Variación de cada peso</label><select id="sspan"><option value="0.25">±25 %</option><option value="0.5" selected>±50 %</option><option value="0.75">±75 %</option></select></div>
+ <div><label for="shor">Periodo de dengue</label><select id="shor"><option value="0">Observado (1–28 nov 2026)</option><option value="1">Prospectivo (20 dic – 16 ene)</option></select></div></div>
+ <div class="acts"><button class="primary" id="simular">Simular con los pesos del grupo</button><button id="aplicar">Aplicar el promedio al ranking principal</button></div>
+ <p id="amsg" role="status" aria-live="polite"></p>
+ <div id="simres"></div>
+</dialog>
+<dialog id="chat" aria-labelledby="h-chat">
+ <div class="top"><h2 id="h-chat" tabindex="-1" autofocus>Asistente epidemiológico</h2><button id="chx">Cerrar</button></div>
+ <div id="chatdlg"><div id="chatbox">
+  <p class="note">Responde con Claude usando los indicadores agregados que ve en pantalla (ranking, pesos, series, validación). Su pregunta y esos indicadores se envían al servicio de Claude. No escriba nombres de pacientes ni identificadores. Verifique las cifras antes de decidir.</p>
+  <div id="msgs" aria-live="polite"></div>
+  <div class="sug"><button data-s="¿Qué factores explican la posición de este departamento?">¿Por qué este puesto?</button><button data-s="¿Cuánto desplazó el dengue a las actividades de TB?">¿Desplazamiento del dengue?</button><button data-s="¿Cuáles son los límites de este ranking?">Límites del ranking</button></div>
+  <label for="cq">Pregunta</label><textarea id="cq" rows="3" maxlength="1200" placeholder="Ej.: ¿Qué factores explican la posición de este departamento?"></textarea>
+  <div class="acts"><button class="primary" id="send">Consultar</button><button id="clr">Nueva conversación</button></div>
+  <p id="cst" role="status" aria-live="polite" class="mute"></p>
+ </div></div>
+</dialog>
+<noscript><p class="note">Active JavaScript para usar el prototipo.</p></noscript>
+
+<script>
+{{ENGINE}}
+const D={{DATA}};
+let X={{EXTRA}},PTS={{PUNTOS}};
+const data=D.data,$=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const f=(v,k=1)=>v==null||!isFinite(v)?'sin dato':v.toLocaleString('es-PE',{minimumFractionDigits:k,maximumFractionDigits:k});
+const color=v=>v==null?'url(#nd)':v>=65?'#751229':v>=55?'#bd493b':v>=45?'#eca129':v>=30?'#f6c977':'#ffeac1';
+const initial=[...standard.w],low=s=>s[0].toLowerCase()+s.slice(1),ayuda=()=>{$('dlg').showModal();$('dlg').scrollTop=0};
+let st={side:'observado',w:[...initial],sel:data[0].codigo,serie:'sri',ex:[]},past=[],model,mine=Array(21).fill(1),alias='';
+
+function change(patch,msg){past.push(JSON.stringify(st));if(past.length>30)past.shift();$('undo').disabled=false;Object.assign(st,patch);render(msg)}
+function readHash(){const q=new URLSearchParams(location.hash.slice(1));
+ if(q.get('p')==='p')st.side='previsto';
+ if(data.some(r=>r.codigo===q.get('d')))st.sel=q.get('d');
+ const w=(q.get('w')||'').split('_').map(Number);if(q.get('w')&&w.length===7&&w.every(x=>Number.isFinite(x)&&x>=0&&x<=100)&&w.some(x=>x>0))st.w=w}
+
+function sliders(){$('w').innerHTML=dims.map((d,i)=>`<label class="sl" for="s${i}"><span>${d}</span><span id="v${i}"></span></label><input type="range" id="s${i}" min="0" max="40" step="any" data-i="${i}">`).join('')}
+function syncSliders(){const t=st.w.reduce((a,b)=>a+b,0);const top=Math.max(40,...st.w);st.w.forEach((v,i)=>{$('s'+i).max=top;$('s'+i).value=v;const p=f(100*v/t,0)+' %';$('v'+i).textContent=p;$('s'+i).setAttribute('aria-valuetext','peso '+p)})}
+$('w').oninput=e=>{const i=+e.target.dataset.i,s=+e.target.value,t=st.w.reduce((a,b,j)=>a+(j===i?s:b),0);$('v'+i).textContent=t?f(100*s/t,0)+' %':'0 %'};
+$('w').onchange=e=>{const w=[...st.w];w[+e.target.dataset.i]=+e.target.value;
+ if(w.every(x=>x===0)){syncSliders();$('status').textContent='Al menos un criterio debe pesar más que cero. Se conservó el valor anterior.';return}
+ change({w},'Pesos actualizados.')};
+
+function show(id){$$('main section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===id));if(id==='v-serie')chart();if(typeof alMostrar==='function')alMostrar(id)}
+function select(c){if(c!==st.sel)change({sel:c});show('v-det');$('dn').focus({preventScroll:true});$('v-det').scrollIntoView({block:'start'})}
+
+function render(msg){
+ try{model=evaluate(data,{...standard,w:st.w},st.side)}
+ catch(e){$('status').textContent='No se pudo calcular con estos pesos. Use «Pesos iniciales» para recuperarse.';return}
+ const by=Object.fromEntries(model.valid.map(x=>[x.r.codigo,x])),row=model.rows.find(z=>z.r.codigo===st.sel),x=by[st.sel],r=row.r;
+ const custom=st.w.some((v,i)=>v!==initial[i]),period=st.side==='observado'?'dengue observado, 1–28 nov 2026':'pronóstico de dengue, 20 dic 2026 – 16 ene 2027';
+ $('status').textContent=(msg?msg+' ':'')+`Viendo ${period} · ${custom?'pesos modificados':'pesos iniciales'} · ${r.departamento}.`;
+ $('bo').setAttribute('aria-pressed',st.side==='observado');$('bp').setAttribute('aria-pressed',st.side==='previsto');
+ $('dep').value=st.sel;$('reset').disabled=!custom;syncSliders();
+ const item=z=>`<li><button class="row" data-c="${z.r.codigo}" aria-current="${z.r.codigo===st.sel}" aria-label="${z.r.departamento}: ${z.rank?`puesto ${z.rank}, ${f(z.score)} puntos`:'sin datos suficientes'}"><span>${z.rank??'–'}</span><span>${z.r.departamento}</span><span class="rail">${z.rank?`<i style="width:${z.score}%"></i>`:''}</span><span>${z.rank?f(z.score):'—'}</span></button></li>`;
+ $('count').textContent=`${model.valid.length} de ${data.length} departamentos tienen datos suficientes.`;
+ $('rank').innerHTML=model.rows.filter(z=>z.rank).map(item).join('');
+ const nd=model.rows.filter(z=>!z.rank);$('nodata').querySelector('summary').textContent=`Ver ${nd.length} sin datos suficientes`;$('nodata').querySelector('ol').innerHTML=nd.map(item).join('');
+ $('map').innerHTML='<svg class="map" viewBox="0 0 280 380" role="group" aria-label="Mapa del Perú por puntaje"><defs><pattern id="nd" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#d4d3da"/><rect width="1.2" height="5" fill="#77757f"/></pattern></defs>'
+  +[...data].sort((a,b)=>(a.codigo===st.sel)-(b.codigo===st.sel)).map(d=>{const s=by[d.codigo]?.score,l=`${d.departamento}: ${s==null?'sin datos':f(s)+' puntos'}`;return `<path d="${D.geo[d.codigo]}" fill="${color(s)}" class="${d.codigo===st.sel?'sel':''}" data-c="${d.codigo}" tabindex="0" role="button" aria-label="${l}"><title>${l}</title></path>`}).join('')+'</svg>';
+ const ex=D.extra[norm(r.departamento)]||{};
+ $('dn').textContent=r.departamento+(x?` · puesto ${x.rank} de ${model.valid.length}`:' · sin puntaje');
+ const table=(head,rows)=>`<div class="scroll"><table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(a=>`<tr><th scope="row">${a[0]}</th>${a.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ let top;
+ if(x){const big=dims.map((d,i)=>[d,x.contr[i]]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+  top=`<p><strong>${f(x.score)} puntos.</strong> Lo que más aporta: ${low(big[0][0])} y ${low(big[1][0])}. Está entre los cinco primeros en ${f(x.top)} % de las pruebas; puestos ${x.lo} a ${x.hi}.</p><details open><summary>Aporte de cada criterio</summary>${table(['Criterio','Índice 0–100','Puntos que aporta'],dims.map((d,i)=>[d,f(x.values[i]),f(x.contr[i])]))}</details>`}
+ else top=`<p class="note"><strong>No se puede puntuar.</strong> Falta: ${row.reason.join(', ')}. No significa riesgo bajo: revise ese dato con la DPCTB antes de comparar.</p>`;
+ $('det').innerHTML=top+`<details${x?'':' open'}><summary>Indicadores de tuberculosis</summary>${table(['Indicador','Valor'],[['Captación 2025 (por 100 atenciones)',f(r.captacion_2025,2)],['Sintomáticos examinados 2025 (%)',f(r.examen_2025)],['Contactos examinados 2025 (%, base anterior)',f(r.contactos_2025)],['Éxito de tratamiento, cohorte 2024 (%)',f(ex.exito)],['Pérdida en el seguimiento 2024 (%)',f(ex.perdida)]])}</details>`
+  +(norm(r.departamento)==='SAN MARTIN'?'<p class="note">Atención: los establecimientos que reportan sintomáticos pasaron de 334 (2019) a 62 (2025). Puede haber subregistro.</p>':'');
+ chart();
+ history.replaceState(null,'','#p='+(st.side==='previsto'?'p':'o')+'&d='+st.sel+'&w='+st.w.join('_'));
+}
+
+function chart(){
+ const r=data.find(z=>z.codigo===st.sel),m=D.mensual[norm(r.departamento)],k=st.serie;
+ const v=m.map(([a,s,c])=>k==='cas'?c:s==null?null:k==='sri'?s:a?100*s/a:null);
+ const name={sri:'Sintomáticos respiratorios identificados',cap:'Captación por 100 atenciones',cas:'Casos de TB por mes de diagnóstico'}[k],dec=k==='cap'?1:0;
+ $$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const W=Math.max(280,$('serie').clientWidth||320),H=240,L=56,max=Math.max(...v.filter(z=>z!=null),1),X=i=>L+i*(W-L-8)/(v.length-1),Y=z=>200-180*z/max;
+ let d='',up=false;v.forEach((z,i)=>{if(z==null){up=false;return}d+=(up?'L':'M')+X(i).toFixed(1)+' '+Y(z).toFixed(1);up=true});
+ const yr=Array.from({length:9},(_,n)=>{let months=0,tot=0,at=0,si=0;m.slice(n*12,n*12+12).forEach(([a,s],j)=>{const z=v[n*12+j];if(z==null)return;months++;if(k==='cap'){at+=a;si+=s}else tot+=z});return [2018+n,months,k==='cap'?(at?100*si/at:null):tot]});
+ $('serie').innerHTML=`<p><strong>${name}</strong> · ${r.departamento}</p><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} en ${r.departamento}, 2018 a 2026. Las cifras anuales están en la tabla siguiente.">`
+  +[0,.5,1].map(p=>`<path d="M${L} ${Y(max*p)}H${W-8}" stroke="#e4e1e6"/><text x="${L-6}" y="${Y(max*p)+4}" text-anchor="end" font-size="12" fill="#55525e">${f(max*p,dec)}</text>`).join('')
+  +yr.filter((y,n)=>W>=520||n%2===0).map(y=>`<text x="${X(Math.min((y[0]-2018)*12+5,v.length-1))-(y[0]===2026?8:0)}" y="225" text-anchor="middle" font-size="12" fill="#55525e">${y[0]}</text>`).join('')
+  +`<path d="${d}" fill="none" stroke="#8c1d2c" stroke-width="2"/></svg><details><summary>Ver las cifras anuales en tabla</summary><div class="scroll"><table><thead><tr><th scope="col">Año</th><th scope="col">Meses con dato</th><th scope="col">${k==='cap'?'Captación':'Total'}</th></tr></thead><tbody>${yr.filter(y=>y[1]).map(y=>`<tr><th scope="row">${y[0]}</th><td>${y[1]}</td><td>${f(y[2],k==='cap'?2:0)}</td></tr>`).join('')}</tbody></table></div></details><p class="mute">Sintomáticos y atenciones hasta diciembre 2025; casos hasta junio 2026 (preliminares).</p>`;
+}
+
+// ===== Ponderación AHP de Saaty: matriz de comparación por experto =====
+const PARES=[];dims.forEach((a,i)=>dims.forEach((b,j)=>{if(j>i)PARES.push([i,j])}));
+const IDX={};PARES.forEach(([a,b],k)=>IDX[a+'-'+b]=k);
+const CORTO=['Dengue','Carga TB','Desempeño TB','Capacidad','Social','Nutrición','Ambiental'];
+const ESCALA=[9,8,7,6,5,4,3,2,1,-2,-3,-4,-5,-6,-7,-8,-9],txt=t=>t>0?String(t):'1/'+(-t),inv=t=>t===1?'1':t>0?'1/'+t:String(-t);
+function ahp(j){
+ const n=7,A=Array.from({length:n},()=>Array(n).fill(1));
+ PARES.forEach(([a,b],k)=>{const v=j[k]<0?-1/j[k]:j[k];A[a][b]=v;A[b][a]=1/v});
+ const mul=w=>A.map(row=>row.reduce((s,v,c)=>s+v*w[c],0));
+ let w=Array(n).fill(1/n);for(let k=0;k<100;k++){const y=mul(w),t=y.reduce((a,b)=>a+b,0);w=y.map(v=>v/t)}
+ const lambda=mul(w).reduce((s,v,i)=>s+v/w[i],0)/n,rc=Math.max(0,(lambda-n)/(n-1))/1.32;
+ let peor=0,max=-1;PARES.forEach(([a,b],k)=>{const e=Math.abs(Math.log(A[a][b]*w[b]/w[a]));if(e>max){max=e;peor=k}});
+ return {w:w.map(v=>100*v),rc,peor};
+}
+const limpio=s=>s.replace(/[|\r\n<>&"']/g,' ').trim().slice(0,40);
+const cod=(a,j)=>['TB1',a,j.join(',')].join('|');
+function leer(linea){const p=linea.trim().split('|');if(p.length!==3||p[0]!=='TB1')return null;
+ const a=limpio(p[1]),j=p[2].split(',').map(Number);return a&&j.length===21&&j.every(v=>ESCALA.includes(v))&&ahp(j).rc<=.1?{a,j}:null}
+const media=ex=>{const ws=ex.map(e=>ahp(e.j).w);return dims.map((_,i)=>ws.reduce((s,w)=>s+w[i],0)/ws.length)};
+const recordar=()=>{try{localStorage.setItem('tb-ahp',JSON.stringify({ex:st.ex,mine,alias}))}catch(e){}};
+const aviso=t=>$('amsg').textContent=t;
+let sim=null;
+function dibujaMatriz(){
+ $('matriz').innerHTML='<table class="mx"><thead><tr><th scope="col">Criterio</th>'+CORTO.map((c,i)=>`<th scope="col" title="${dims[i]}">${c}</th>`).join('')+'<th scope="col">Peso</th></tr></thead><tbody>'
+  +dims.map((d,i)=>`<tr><th scope="row">${d}</th>`+dims.map((e,j)=>i===j?'<td class="dg">1</td>':i<j?`<td id="c${i}-${j}"><select data-p="${IDX[i+'-'+j]}" aria-label="${d} frente a ${e}">${ESCALA.map(t=>`<option value="${t}">${txt(t)}</option>`).join('')}</select></td>`:`<td class="rc" id="r${i}-${j}"></td>`).join('')+`<td class="pw" id="pw${i}"></td></tr>`).join('')+'</tbody></table>';
+ $$('#matriz select').forEach(s=>s.value=mine[+s.dataset.p]);
+}
+function actualiza(){
+ const r=ahp(mine),hechos=mine.filter(v=>v!==1).length,ok=r.rc<=.1,[a,b]=PARES[r.peor];
+ dims.forEach((_,i)=>{dims.forEach((_,j)=>{if(i>j)$('r'+i+'-'+j).textContent=inv(mine[IDX[j+'-'+i]])});$('pw'+i).textContent=f(r.w[i])+' %'});
+ PARES.forEach(([x,y])=>$('c'+x+'-'+y).classList.remove('rev'));if(!ok)$('c'+a+'-'+b).classList.add('rev');
+ $('rc').textContent=`Razón de consistencia ${f(r.rc,3)}. `+(ok?'Aceptable (0,10 o menos).':`Hay juicios que se contradicen. Revise primero «${dims[a]} frente a ${dims[b]}», resaltado en la matriz.`)+(hechos?'':' Aún no ha comparado ningún par.');
+ const listo=ok&&hechos>0&&!!limpio(alias);
+ $('guardar').disabled=$('codigo').disabled=!listo;
+ $('micod').value=listo?cod(limpio(alias),mine):'';
+ $('micod').placeholder=!limpio(alias)?'Escriba su nombre o alias':!hechos?'Compare al menos un par':!ok?'Corrija la consistencia':'';
+}
+function grupo(){
+ const n=st.ex.length;$('simular').disabled=$('aplicar').disabled=!n;
+ if(!n){$('grupo').innerHTML='<p class="mute">Todavía no hay ponderaciones de expertos.</p>';return}
+ const ws=st.ex.map(e=>ahp(e.j)),m=media(st.ex);
+ $('grupo').innerHTML='<div class="scroll"><table><thead><tr><th scope="col">Criterio (peso %)</th>'+st.ex.map((e,i)=>`<th scope="col">${e.a}<br><button data-q="${i}" aria-label="Quitar a ${e.a}">Quitar</button></th>`).join('')+'<th scope="col">Promedio del grupo</th></tr></thead><tbody>'
+  +dims.map((d,i)=>`<tr><th scope="row">${d}</th>${ws.map(w=>`<td>${f(w.w[i])}</td>`).join('')}<td><strong>${f(m[i])}</strong></td></tr>`).join('')
+  +`<tr><th scope="row">Razón de consistencia</th>${ws.map(w=>`<td>${f(w.rc,3)}</td>`).join('')}<td>—</td></tr></tbody></table></div>`;
+}
+function sumar(nuevos){const ex=st.ex.filter(e=>!nuevos.some(n=>n.a===e.a)).concat(nuevos);change({ex});recordar();grupo()}
+function pintaSim(){
+ if(!sim)return;const m=sim.res[+$('shor').value],N=sim.N;
+ $('simres').innerHTML=`<p class="note">${f(N,0)} simulaciones: en cada una, cada peso varió al azar ±${f(100*sim.span,0)} % en torno al promedio del grupo (${sim.w.map((v,i)=>CORTO[i]+' '+f(v,0)+' %').join(' · ')}). ${m.valid.length} de ${data.length} departamentos tienen datos suficientes.</p>`
+  +`<div class="scroll"><table><thead><tr><th scope="col">Puesto</th><th scope="col">Departamento</th><th scope="col">Puntaje</th><th scope="col">Puestos P5–P95</th><th scope="col">Entre los 5 primeros</th></tr></thead><tbody>${m.valid.map(x=>`<tr><td>${x.rank}</td><th scope="row">${x.r.departamento}</th><td>${f(x.score)}</td><td>${x.lo}–${x.hi}</td><td>${f(x.top,0)} %</td></tr>`).join('')}</tbody></table></div><p class="mute">El puntaje usa los pesos promedio. P5–P95 es el rango en que queda el 90 % de las simulaciones; «Entre los 5 primeros» mide estabilidad, no probabilidad de deterioro.</p>`;
+}
+function abrirAhp(){$('alias').value=alias;dibujaMatriz();actualiza();grupo();pintaSim();aviso('');$('ahp').showModal();$('ahp').scrollTop=0}
+function iniciarAhp(){
+ $('matriz').onchange=e=>{if(!e.target.dataset.p)return;mine[+e.target.dataset.p]=+e.target.value;actualiza();recordar()};
+ $('alias').oninput=e=>{alias=e.target.value;actualiza();recordar()};
+ $('exp').onclick=$('exp2').onclick=abrirAhp;$('ahpx').onclick=()=>$('ahp').close();
+ $('igual').onclick=()=>{mine=Array(21).fill(1);dibujaMatriz();actualiza();recordar()};
+ $('guardar').onclick=()=>{const a=limpio(alias),otro=st.ex.some(e=>e.a===a);sumar([{a,j:[...mine]}]);aviso(otro?`Se actualizó la ponderación de ${a}.`:`Se guardó la ponderación de ${a}.`)};
+ $('codigo').onclick=()=>{const m=$('micod'),fail=()=>{m.select();aviso('No se pudo copiar solo: el código quedó seleccionado para copiarlo a mano.')};
+  if(!navigator.clipboard)return fail();navigator.clipboard.writeText(m.value).then(()=>aviso('Código copiado. Envíelo al coordinador.'),fail)};
+ $('agregar').onclick=()=>{const l=$('pegar').value.split('\n').filter(x=>x.trim()),ok=l.map(leer).filter(Boolean);
+  if(!l.length)return aviso('Pegue al menos un código.');
+  if(ok.length){sumar([...new Map(ok.map(e=>[e.a,e])).values()]);$('pegar').value=l.filter(x=>!leer(x)).join('\n')}
+  aviso(`${ok.length} código(s) agregados.`+(l.length>ok.length?` ${l.length-ok.length} no son válidos (incompletos o inconsistentes) y siguen en el cuadro.`:''))};
+ $('grupo').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=st.ex[+b.dataset.q];change({ex:st.ex.filter(x=>x!==q)});recordar();grupo();sim=null;$('simres').innerHTML='';aviso(`Se quitó a ${q.a}. Use Deshacer fuera de esta ventana para recuperarlo.`)};
+ $('simular').onclick=()=>{if(!st.ex.length)return aviso('Guarde o agregue al menos una ponderación.');
+  const w=media(st.ex),N=+$('sN').value,span=+$('sspan').value;aviso('Simulando…');
+  setTimeout(()=>{try{sim={w,N,span,res:['observado','previsto'].map(h=>evaluate(data,{...standard,w,N,span},h))};pintaSim();aviso(`Listo: ${f(N,0)} simulaciones por periodo.`)}catch(e){aviso(e.message)}},30)};
+ $('shor').onchange=pintaSim;
+ $('aplicar').onclick=()=>{const n=st.ex.length;change({w:media(st.ex).map(v=>Math.round(v*100)/100)},`Se aplicó el promedio de ${n} experto(s).`);if(typeof mpesos==='function'){mpesos(media(st.ex));if(mode==='m'||mr)mrun()}$('ahp').close()};
+}
+{{METO_JS}}
+function undo(){if(!past.length)return;st=JSON.parse(past.pop());$('undo').disabled=!past.length;render('Se deshizo el último cambio.')}
+$('dep').innerHTML=[...data].sort((a,b)=>a.departamento.localeCompare(b.departamento,'es')).map(d=>`<option value="${d.codigo}">${d.departamento}</option>`).join('');
+$('dep').onchange=e=>change({sel:e.target.value});
+$('bo').onclick=()=>{if(st.side!=='observado')change({side:'observado'})};
+$('bp').onclick=()=>{if(st.side!=='previsto')change({side:'previsto'})};
+$('reset').onclick=()=>change({w:[...initial]},'Se restablecieron los pesos.');
+$('eq').onclick=()=>change({w:Array(7).fill(15)},'Todos los criterios pesan igual.');
+$('undo').onclick=undo;
+$$('[data-k]').forEach(b=>b.onclick=()=>change({serie:b.dataset.k}));
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t)select(t.dataset.c)});
+document.addEventListener('keydown',e=>{
+ const t=e.target.closest&&e.target.closest('path[data-c]');
+ if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(t.dataset.c);return}
+ const field=/SELECT|INPUT|TEXTAREA/.test(e.target.tagName);
+ if($('dlg').open||$('ahp').open||$('chat').open||field)return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase();if(k==='o')$('bo').click();else if(k==='p')$('bp').click();else if(k==='d'){e.preventDefault();$('dep').focus()}else if(k==='?')ayuda()});
+$('help').onclick=ayuda;$('close').onclick=()=>$('dlg').close();
+$('print').onclick=()=>print();
+$('back').onclick=()=>{show('v-rank');$('v-rank').scrollIntoView({block:'start'});const b=document.querySelector('#rank [aria-current=true]');if(b)b.focus({preventScroll:true})};
+$('share').onclick=()=>{const done=m=>$('status').textContent=m,fail=()=>done('No se pudo copiar. Copie la dirección desde la barra del navegador.');
+ if(!navigator.clipboard)return fail();navigator.clipboard.writeText(location.href).then(()=>done('Enlace copiado: guarda el periodo, el departamento y los pesos.'),fail)};
+$('csv').onclick=()=>{const t='﻿Puesto;Departamento;Puntaje;Dato faltante\n'+model.rows.map(z=>[z.rank??'',z.r.departamento,z.rank?f(z.score):'',z.rank?'':z.reason.join(', ')].join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='prioridad_TB_'+st.side+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('status').textContent='Tabla descargada.'};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(chart,150)});
+readHash();
+if(!location.hash){const best=evaluate(data,{...standard,w:st.w},st.side).rows.find(z=>z.rank);if(best)st.sel=best.r.codigo}
+try{const g=JSON.parse(localStorage.getItem('tb-ahp'));if(g){st.ex=(g.ex||[]).map(e=>leer(cod(e.a,e.j))).filter(Boolean);if(g.mine&&g.mine.length===21)mine=g.mine;alias=g.alias||''}}catch(e){}
+sliders();efecto();iniciarAhp();iniciarMeto();iniciarChat();$('ms').onclick=()=>setMode('s');$('mm').onclick=()=>setMode('m');document.body.dataset.mode='s';render();xlista();
+</script>
+</body>
+</html>

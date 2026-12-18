@@ -1,0 +1,47 @@
+﻿Departamento,Año,Variable(s),Valor(es) original(es),Observación,Estado
+Amazonas,2019.0,tamizaje_dm_pat / casos_tb_dm,11 / 82,"Casos TB-DM superan tamizajes; patrón atípico respecto a años vecinos. Verificar definición, fuente o posible error de registro.",Pendiente
+Áncash,2019.0,tamizaje_dm_pat / casos_tb_dm,69 / 752,Casos TB-DM superan tamizajes y morbilidad total (754) casi coincide. Patrón atípico. Verificar fuente; no intercambiar valores sin confirmación.,Pendiente
+Amazonas,2025.0,atenciones_mayores_15,1927029,Incremento importante frente a 2024; verificar comparabilidad de registros y corte anual.,Pendiente
+Áncash,2024.0,atenciones_mayores_15,4430743,Incremento importante frente a 2023; verificar comparabilidad de registros y corte anual.,Pendiente
+Todos,2025.0,Todas,—,Confirmar fecha de cierre y si los datos son definitivos o preliminares antes de comparar años.,Pendiente
+Apurímac,2019.0,tamizaje_dm_pat / casos_tb_dm,7 / 91,Patrón atípico repetido en los siete territorios en 2019: posible inversión de columnas o error sistemático. Verificar fuente; conservar valores originales.,Pendiente
+Arequipa,2019.0,tamizaje_dm_pat / casos_tb_dm,78 / 822,Patrón atípico repetido en los siete territorios en 2019: posible inversión de columnas o error sistemático. Verificar fuente; conservar valores originales.,Pendiente
+Ayacucho,2019.0,tamizaje_dm_pat / casos_tb_dm,13 / 225,Patrón atípico repetido en los siete territorios en 2019: posible inversión de columnas o error sistemático. Verificar fuente; conservar valores originales.,Pendiente
+Cajamarca,2019.0,tamizaje_dm_pat / casos_tb_dm,28 / 242,Patrón atípico repetido en los siete territorios en 2019: posible inversión de columnas o error sistemático. Verificar fuente; conservar valores originales.,Pendiente
+Callao,2019.0,tamizaje_dm_pat / casos_tb_dm,155 / 1995,Patrón atípico repetido en los siete territorios en 2019: posible inversión de columnas o error sistemático. Verificar fuente; conservar valores originales.,Pendiente
+Apurímac,2025.0,atenciones_mayores_15,1361236,Disminución de -35.0% frente a 2024; verificar comparabilidad y cierre anual.,Pendiente
+Ayacucho,2025.0,atenciones_mayores_15,2425816,Disminución de -26.7% frente a 2024; verificar comparabilidad y cierre anual.,Pendiente
+Cusco,2019.0,tamizaje_dm_pat / casos_tb_dm,48 / 462,Patrón atípico repetido en los ocho territorios en 2019. Posible inversión de variables; conservar datos originales hasta confirmación.,Pendiente
+Cusco,2018.0,atenciones_mayores_15,782150,Nivel considerablemente inferior al de 2019 (1638028); verificar cobertura y comparabilidad.,Pendiente
+Huancavelica,2019.0,tamizaje_dm_pat / casos_tb_dm,8 / 84,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Huánuco,2019.0,tamizaje_dm_pat / casos_tb_dm,72 / 520,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Ica,2019.0,tamizaje_dm_pat / casos_tb_dm,134 / 1278,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Junín,2019.0,tamizaje_dm_pat / casos_tb_dm,53 / 776,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+La Libertad,2019.0,tamizaje_dm_pat / casos_tb_dm,210 / 1570,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Lambayeque,2019.0,tamizaje_dm_pat / casos_tb_dm,128 / 1118,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Lima,2019.0,tamizaje_dm_pat / casos_tb_dm,1533 / 17362,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Loreto,2019.0,tamizaje_dm_pat / casos_tb_dm,227 / 1494,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Madre de Dios,2019.0,tamizaje_dm_pat / casos_tb_dm,54 / 273,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Moquegua,2019.0,tamizaje_dm_pat / casos_tb_dm,30 / 181,Casos TB-DM superan tamizajes; patrón compatible con posible inversión de variables en 2019. Verificar fuente y definición; conservar valores originales.,Pendiente
+Huancavelica,2025.0,atenciones_mayores_15,25161294,"Valor 16,77 veces el de 2024 (1500259). Búsqueda SRI calculada 0,147%; el gráfico muestra 0,1%. Verificar denominador antes de analizar captación.",Pendiente
+Huancavelica,2020.0,poblacion,365317,"Caída de 28,2% frente a 2019 (509117). Verificar fuente y comparabilidad de población.",Pendiente
+Huánuco,2020.0,poblacion,760267,"Caída de 14,5% frente a 2019 (889134). Verificar fuente y comparabilidad de población.",Pendiente
+Ica,2020.0,poblacion,975182,"Incremento de 19,2% frente a 2019 (817965). Verificar fuente y comparabilidad de población.",Pendiente
+La Libertad,2020.0,atenciones_mayores_15,6523482,"Incremento de 76,2% frente a 2019 (3702653) y caída en 2021. Verificar comparabilidad del denominador.",Pendiente
+Moquegua,2025.0,baciloscopias_dx,12768,"Caída de 53,8% frente a 2024 (27652); coincide con cifra 2021. Verificar fuente y posibles cambios diagnósticos.",Pendiente
+Huancavelica,2018.0,contactos_examinados,0,"Cero explícito de la fuente, con 28 contactos censados; verificar si refleja ausencia de actividad o registro.",Pendiente
+Huancavelica,2021.0,atenciones_mayores_15,1481208,Aumento marcado frente a 2020 (158332). Revisar cobertura o cambios en registros.,Pendiente
+Pasco,2019.0,tamizaje_dm_pat / casos_tb_dm,13 / 58,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+Piura,2019.0,tamizaje_dm_pat / casos_tb_dm,99 / 614,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+Puno,2019.0,tamizaje_dm_pat / casos_tb_dm,32 / 423,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+San Martín,2019.0,tamizaje_dm_pat / casos_tb_dm,51 / 355,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+Tacna,2019.0,tamizaje_dm_pat / casos_tb_dm,56 / 459,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+Tumbes,2019.0,tamizaje_dm_pat / casos_tb_dm,23 / 132,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+Ucayali,2019.0,tamizaje_dm_pat / casos_tb_dm,196 / 1074,Casos TB-DM superan tamizajes; posible inversión sistemática de variables. Verificar fuente y definición; conservar valores originales.,Pendiente
+Tacna,2018.0,atenciones_mayores_15 / sr_identificados / baciloscopias_dx,42291 / 1931 / 484,Valores muy bajos frente a 2019 (1035580 / 16756 / 23627). Verificar cobertura y comparabilidad antes de usar 2018 como línea basal.,Pendiente
+Pasco,2020.0,poblacion,271904,"Caída de 13,1% frente a 2019 (312777); validar series poblacionales y posibles cambios de estimación.",Pendiente
+Puno,2020.0,poblacion,1237997,"Caída de 15,9% frente a 2019 (1471405); validar series poblacionales y posibles cambios de estimación.",Pendiente
+Tumbes,2025.0,poblacion,309153,"Incremento de 16,3% frente a 2024 (265844); validar proyecciones y comparabilidad.",Pendiente
+San Martín,2025.0,atenciones_mayores_15 / sr_identificados,764584 / 14652,"Descenso de atenciones y SRI frente a 2024 (1350497 / 20978); verificar cierre y cobertura. La razón SRI/atenciones aumenta, aunque disminuye el conteo.",Pendiente
+Piura,2019.0,atenciones_mayores_15,3023509,"Aumento de 95,3% frente a 2018 (1548427); revisar cobertura y comparabilidad.",Pendiente
+Ucayali,2020.0,poblacion,589110,"Incremento de 13,7% frente a 2019 (518190); validar series poblacionales.",Pendiente

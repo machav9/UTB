@@ -1,0 +1,37 @@
+{
+  "dims": [
+    "Presión de dengue",
+    "Carga de TB",
+    "Desempeño de TB",
+    "Capacidad sanitaria",
+    "Vulnerabilidad social",
+    "Nutrición",
+    "Exposición ambiental"
+  ],
+  "experts": [
+    {
+      "alias": "Ejemplo · base",
+      "w": [
+        25,
+        15,
+        20,
+        15,
+        10,
+        5,
+        10
+      ]
+    },
+    {
+      "alias": "Ejemplo · pesos iguales",
+      "w": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

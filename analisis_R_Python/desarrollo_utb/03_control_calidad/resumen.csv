@@ -1,0 +1,237 @@
+﻿fuente,variable,estado,celdas
+CENEPRED,Inundación,Parcial,13
+CENEPRED,Inundación,Disponible,12
+CENEPRED,Movimientos en masa,Parcial,12
+CENEPRED,Movimientos en masa,Disponible,13
+Clima histórico,humr,Corte parcial,48
+Clima histórico,humr,Lima por integrar,45
+Clima histórico,humr,Disponible,1032
+Clima histórico,humr,Sin dato,25
+Clima histórico,humr,Parcial,25
+Clima histórico,n_dias,Corte parcial,48
+Clima histórico,n_dias,Lima por integrar,47
+Clima histórico,n_dias,Disponible,1080
+Clima histórico,ptot,Sin dato,500
+Clima histórico,ptot,Parcial,25
+Clima histórico,ptot,Disponible,600
+Clima histórico,ptot,Lima por integrar,26
+Clima histórico,ptot,Corte parcial,24
+Clima histórico,rdiu,Corte parcial,48
+Clima histórico,rdiu,Lima por integrar,46
+Clima histórico,rdiu,Disponible,1056
+Clima histórico,rdiu,Sin dato,25
+Clima histórico,tmax,Corte parcial,48
+Clima histórico,tmax,Lima por integrar,46
+Clima histórico,tmax,Disponible,1056
+Clima histórico,tmax,Sin dato,25
+Clima histórico,tmean,Corte parcial,48
+Clima histórico,tmean,Lima por integrar,46
+Clima histórico,tmean,Disponible,1056
+Clima histórico,tmean,Sin dato,25
+Clima histórico,tmin,Corte parcial,48
+Clima histórico,tmin,Lima por integrar,46
+Clima histórico,tmin,Disponible,1056
+Clima histórico,tmin,Sin dato,25
+Clima previsto departamental diario,prcp,Disponible,25
+Clima previsto departamental diario,prcp,Parcial,25
+Clima previsto departamental diario,tmax,Validar escala,50
+Clima previsto departamental diario,tmean,Validar escala,50
+Clima previsto departamental diario,tmin,Validar escala,50
+Clima previsto departamental semanal,prcp,Disponible,50
+Clima previsto departamental semanal,tmax,Validar escala,50
+Clima previsto departamental semanal,tmean,Validar escala,50
+Clima previsto departamental semanal,tmin,Validar escala,50
+Clima previsto por UBIGEO diario,prcp,Disponible,25
+Clima previsto por UBIGEO diario,prcp,Parcial,25
+Clima previsto por UBIGEO diario,tmax,Validar escala,50
+Clima previsto por UBIGEO diario,tmean,Validar escala,50
+Clima previsto por UBIGEO diario,tmin,Validar escala,50
+Clima previsto por UBIGEO semanal,prcp,Disponible,50
+Clima previsto por UBIGEO semanal,tmax,Validar escala,50
+Clima previsto por UBIGEO semanal,tmean,Validar escala,50
+Clima previsto por UBIGEO semanal,tmin,Validar escala,50
+Dengue contraste,casos C y P,Corte parcial,23
+Dengue contraste,casos C y P,Sin registros,2
+Dengue histórico,casos C y P,Disponible,215
+Dengue histórico,casos C y P,Sin registros,62
+Dengue histórico,casos C y P,Corte parcial,23
+Dengue previsto,casos,Disponible,38
+Dengue previsto,casos,Fuera del modelo,12
+Dengue previsto,inferior,Disponible,38
+Dengue previsto,inferior,Fuera del modelo,12
+Dengue previsto,superior,Disponible,38
+Dengue previsto,superior,Fuera del modelo,12
+Directorio EESS,categoria,Disponible,25
+Directorio EESS,codigo_renaes,Disponible,25
+Directorio EESS,id_ubigeo,Disponible,23
+Directorio EESS,id_ubigeo,Parcial,2
+Directorio EESS,latitud,Parcial,25
+Directorio EESS,longitud,Parcial,25
+Directorio EESS,red,Disponible,25
+ENAHO anual,conglomerados_muestra,Disponible,275
+ENAHO anual,hogares_muestra,Disponible,275
+ENAHO anual,hogares_nbi_validos,Disponible,275
+ENAHO anual,nbi_hogares_cv_pct,Disponible,275
+ENAHO anual,nbi_hogares_ee_pp,Disponible,275
+ENAHO anual,nbi_hogares_gl,Disponible,275
+ENAHO anual,nbi_hogares_ic95_inf_pct,Disponible,275
+ENAHO anual,nbi_hogares_ic95_sup_pct,Disponible,275
+ENAHO anual,nbi_hogares_pct,Disponible,275
+ENAHO anual,nbi_poblacion_cv_pct,Disponible,275
+ENAHO anual,nbi_poblacion_ee_pp,Disponible,275
+ENAHO anual,nbi_poblacion_gl,Disponible,275
+ENAHO anual,nbi_poblacion_ic95_inf_pct,Disponible,275
+ENAHO anual,nbi_poblacion_ic95_sup_pct,Disponible,275
+ENAHO anual,nbi_poblacion_pct,Disponible,275
+ENAHO anual,pobreza_extrema_poblacion_cv_pct,Disponible,269
+ENAHO anual,pobreza_extrema_poblacion_cv_pct,Sin dato,6
+ENAHO anual,pobreza_extrema_poblacion_ee_pp,Disponible,269
+ENAHO anual,pobreza_extrema_poblacion_ee_pp,Sin dato,6
+ENAHO anual,pobreza_extrema_poblacion_gl,Disponible,275
+ENAHO anual,pobreza_extrema_poblacion_ic95_inf_pct,Disponible,269
+ENAHO anual,pobreza_extrema_poblacion_ic95_inf_pct,Sin dato,6
+ENAHO anual,pobreza_extrema_poblacion_ic95_sup_pct,Disponible,269
+ENAHO anual,pobreza_extrema_poblacion_ic95_sup_pct,Sin dato,6
+ENAHO anual,pobreza_extrema_poblacion_pct,Disponible,275
+ENAHO anual,pobreza_poblacion_cv_pct,Disponible,275
+ENAHO anual,pobreza_poblacion_ee_pp,Disponible,275
+ENAHO anual,pobreza_poblacion_gl,Disponible,275
+ENAHO anual,pobreza_poblacion_ic95_inf_pct,Disponible,275
+ENAHO anual,pobreza_poblacion_ic95_sup_pct,Disponible,275
+ENAHO anual,pobreza_poblacion_pct,Disponible,275
+FGT · contraste previo,pobreza oficial,Disponible,240
+FGT · contraste previo,pobreza oficial,Sin contraste,10
+Nutrición · ENAHO 100,agua_red,Disponible,275
+Nutrición · ENAHO 100,desague_red,Disponible,274
+Nutrición · ENAHO 100,desague_red,Referencial,1
+Nutrición · ENAHO 100,electricidad,Disponible,275
+Nutrición · ENAHO 100,hacinamiento,Disponible,104
+Nutrición · ENAHO 100,hacinamiento,Referencial,171
+Nutrición · ENAHO 100,nbi,Disponible,268
+Nutrición · ENAHO 100,nbi,Referencial,7
+Nutrición · ENAHO Sumaria,alimentos_pc,Disponible,275
+Nutrición · ENAHO Sumaria,extrema,Disponible,64
+Nutrición · ENAHO Sumaria,extrema,Referencial,205
+Nutrición · ENAHO Sumaria,extrema,Sin CV,6
+Nutrición · ENAHO Sumaria,gasto_pc,Disponible,275
+Nutrición · ENAHO Sumaria,ingreso_pc,Disponible,275
+Nutrición · ENAHO Sumaria,pobreza,Disponible,246
+Nutrición · ENAHO Sumaria,pobreza,Referencial,29
+Nutrición · ENDES 18-59 Hombres,delgadez,Solo muestra,75
+Nutrición · ENDES 18-59 Hombres,delgadez,Referencial,189
+Nutrición · ENDES 18-59 Hombres,delgadez,Sin CV,11
+Nutrición · ENDES 18-59 Hombres,exceso,Solo muestra,75
+Nutrición · ENDES 18-59 Hombres,exceso,Disponible,200
+Nutrición · ENDES 18-59 Hombres,imc,Solo muestra,75
+Nutrición · ENDES 18-59 Hombres,imc,Disponible,200
+Nutrición · ENDES 18-59 Hombres,normal,Solo muestra,75
+Nutrición · ENDES 18-59 Hombres,normal,Disponible,199
+Nutrición · ENDES 18-59 Hombres,normal,Referencial,1
+Nutrición · ENDES 18-59 Hombres,obesidad,Solo muestra,75
+Nutrición · ENDES 18-59 Hombres,obesidad,Referencial,69
+Nutrición · ENDES 18-59 Hombres,obesidad,Disponible,131
+Nutrición · ENDES 18-59 Hombres,sobrepeso,Solo muestra,75
+Nutrición · ENDES 18-59 Hombres,sobrepeso,Disponible,200
+Nutrición · ENDES 18-59 Mujeres,delgadez,Referencial,172
+Nutrición · ENDES 18-59 Mujeres,delgadez,Sin CV,3
+Nutrición · ENDES 18-59 Mujeres,exceso,Disponible,175
+Nutrición · ENDES 18-59 Mujeres,imc,Disponible,175
+Nutrición · ENDES 18-59 Mujeres,normal,Disponible,175
+Nutrición · ENDES 18-59 Mujeres,obesidad,Disponible,175
+Nutrición · ENDES 18-59 Mujeres,sobrepeso,Disponible,175
+Nutrición · ENDES 18-59 Total,delgadez,Referencial,174
+Nutrición · ENDES 18-59 Total,delgadez,Sin CV,1
+Nutrición · ENDES 18-59 Total,exceso,Disponible,175
+Nutrición · ENDES 18-59 Total,imc,Disponible,175
+Nutrición · ENDES 18-59 Total,normal,Disponible,175
+Nutrición · ENDES 18-59 Total,obesidad,Disponible,175
+Nutrición · ENDES 18-59 Total,sobrepeso,Disponible,175
+Panel anterior,deficit,Disponible,275
+Panel anterior,n_tos,Disponible,275
+Panel anterior,tos,Solo muestra,75
+Panel anterior,tos,Disponible,200
+RRHH,Enfermeros afines TB,Disponible,250
+RRHH,Enfermeros afines TB,Corte parcial,50
+RRHH,Enfermeros afines directos,Disponible,250
+RRHH,Enfermeros afines directos,Corte parcial,50
+RRHH,Enfermeros neumología,Disponible,250
+RRHH,Enfermeros neumología,Corte parcial,50
+RRHH,Enfermeros primer nivel,Disponible,250
+RRHH,Enfermeros primer nivel,Corte parcial,50
+RRHH,Enfermeros totales,Disponible,250
+RRHH,Enfermeros totales,Corte parcial,50
+RRHH,Médicos generales,Disponible,250
+RRHH,Médicos generales,Corte parcial,50
+RRHH,Médicos neumología,Disponible,250
+RRHH,Médicos neumología,Corte parcial,50
+RRHH,Médicos primer nivel,Disponible,250
+RRHH,Médicos primer nivel,Corte parcial,50
+RRHH,Médicos totales,Disponible,250
+RRHH,Médicos totales,Corte parcial,50
+TB derivada,TPI_censados,Disponible,175
+TB derivada,TPI_censados,Cierre pendiente,25
+TB derivada,captacion,Disponible,169
+TB derivada,captacion,Revisar,11
+TB derivada,captacion,Cierre pendiente,20
+TB derivada,contactos,Disponible,174
+TB derivada,contactos,Revisar,1
+TB derivada,contactos,Cierre pendiente,25
+TB derivada,examen_SR,Disponible,174
+TB derivada,examen_SR,Revisar,2
+TB derivada,examen_SR,Cierre pendiente,24
+TB histórica,notificados,Disponible,300
+TB principal,atenciones_mayores_15,Disponible,169
+TB principal,atenciones_mayores_15,Revisar,11
+TB principal,atenciones_mayores_15,Cierre pendiente,20
+TB principal,baciloscopias_dx,Disponible,174
+TB principal,baciloscopias_dx,Revisar,2
+TB principal,baciloscopias_dx,Cierre pendiente,24
+TB principal,casos_nuevos,Disponible,175
+TB principal,casos_nuevos,Cierre pendiente,25
+TB principal,casos_nuevos_frotis_positivo,Disponible,175
+TB principal,casos_nuevos_frotis_positivo,Cierre pendiente,25
+TB principal,casos_tb_dm,Disponible,150
+TB principal,casos_tb_dm,Revisar,25
+TB principal,casos_tb_dm,Cierre pendiente,25
+TB principal,casos_tb_h_resistente,Disponible,175
+TB principal,casos_tb_h_resistente,Cierre pendiente,25
+TB principal,casos_tb_mdr,Disponible,175
+TB principal,casos_tb_mdr,Cierre pendiente,25
+TB principal,casos_tb_r_resistente,Disponible,175
+TB principal,casos_tb_r_resistente,Cierre pendiente,25
+TB principal,casos_tb_vih,Disponible,175
+TB principal,casos_tb_vih,Cierre pendiente,25
+TB principal,casos_tb_xdr_ps,Disponible,175
+TB principal,casos_tb_xdr_ps,Cierre pendiente,25
+TB principal,contactos_censados,Disponible,175
+TB principal,contactos_censados,Cierre pendiente,25
+TB principal,contactos_censados_menores_5,Disponible,175
+TB principal,contactos_censados_menores_5,Cierre pendiente,25
+TB principal,contactos_examinados,Disponible,174
+TB principal,contactos_examinados,Revisar,1
+TB principal,contactos_examinados,Cierre pendiente,25
+TB principal,contactos_menores_5_tpi,Disponible,175
+TB principal,contactos_menores_5_tpi,Cierre pendiente,25
+TB principal,fallecidos_tratamiento,Disponible,175
+TB principal,fallecidos_tratamiento,Cierre pendiente,25
+TB principal,morbilidad_total,Disponible,175
+TB principal,morbilidad_total,Cierre pendiente,25
+TB principal,pct_abandono_tto,Disponible,175
+TB principal,pct_abandono_tto,Sin dato,25
+TB principal,pct_exito_tto,Disponible,175
+TB principal,pct_exito_tto,Sin dato,25
+TB principal,poblacion,Disponible,169
+TB principal,poblacion,Revisar,7
+TB principal,poblacion,Cierre pendiente,24
+TB principal,prueba_sensibilidad_rapida,Disponible,175
+TB principal,prueba_sensibilidad_rapida,Cierre pendiente,25
+TB principal,sr_examinados,Disponible,175
+TB principal,sr_examinados,Cierre pendiente,25
+TB principal,sr_identificados,Disponible,174
+TB principal,sr_identificados,Revisar,2
+TB principal,sr_identificados,Cierre pendiente,24
+TB principal,tamizaje_dm_pat,Disponible,150
+TB principal,tamizaje_dm_pat,Revisar,25
+TB principal,tamizaje_dm_pat,Cierre pendiente,25
+TB principal,tamizaje_vih_pat,Disponible,175
+TB principal,tamizaje_vih_pat,Cierre pendiente,25

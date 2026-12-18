@@ -1,0 +1,30 @@
+There were 14 warnings (use warnings() to see them)
+Warning messages:
+1: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+2: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+3: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+4: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+5: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+6: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+7: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+8: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+9: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+10: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+11: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+12: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+13: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground
+14: In lognet(x, is.sparse, y, weights, offset, alpha, nobs,  ... :
+  one multinomial or binomial class has fewer than 8  observations; dangerous ground

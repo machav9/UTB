@@ -1,0 +1,75 @@
+﻿alerta,departamento,anio,campo,anterior,original,siguiente,decision
+1,Amazonas,2019,tamizaje_dm_pat,111,11,64,Excluir únicamente esta celda del escenario estricto
+1,Amazonas,2019,casos_tb_dm,10,82,7,Excluir únicamente esta celda del escenario estricto
+2,Áncash,2019,tamizaje_dm_pat,706,69,568,Excluir únicamente esta celda del escenario estricto
+2,Áncash,2019,casos_tb_dm,80,752,60,Excluir únicamente esta celda del escenario estricto
+3,Amazonas,2025,atenciones_mayores_15,1269359,1927029,,Excluir únicamente esta celda del escenario estricto
+4,Áncash,2024,atenciones_mayores_15,2434960,4430743,5255777,Excluir únicamente esta celda del escenario estricto
+5,Todos,2025,Todas,,,,Cierre pendiente para 2025
+6,Apurímac,2019,tamizaje_dm_pat,90,7,48,Excluir únicamente esta celda del escenario estricto
+6,Apurímac,2019,casos_tb_dm,8,91,5,Excluir únicamente esta celda del escenario estricto
+7,Arequipa,2019,tamizaje_dm_pat,786,78,665,Excluir únicamente esta celda del escenario estricto
+7,Arequipa,2019,casos_tb_dm,93,822,76,Excluir únicamente esta celda del escenario estricto
+8,Ayacucho,2019,tamizaje_dm_pat,216,13,133,Excluir únicamente esta celda del escenario estricto
+8,Ayacucho,2019,casos_tb_dm,26,225,11,Excluir únicamente esta celda del escenario estricto
+9,Cajamarca,2019,tamizaje_dm_pat,216,28,163,Excluir únicamente esta celda del escenario estricto
+9,Cajamarca,2019,casos_tb_dm,36,242,36,Excluir únicamente esta celda del escenario estricto
+10,Callao,2019,tamizaje_dm_pat,1815,155,1482,Excluir únicamente esta celda del escenario estricto
+10,Callao,2019,casos_tb_dm,192,1995,134,Excluir únicamente esta celda del escenario estricto
+11,Apurímac,2025,atenciones_mayores_15,2093772,1361236,,Excluir únicamente esta celda del escenario estricto
+12,Ayacucho,2025,atenciones_mayores_15,3311577,2425816,,Excluir únicamente esta celda del escenario estricto
+13,Cusco,2019,tamizaje_dm_pat,433,48,367,Excluir únicamente esta celda del escenario estricto
+13,Cusco,2019,casos_tb_dm,47,462,36,Excluir únicamente esta celda del escenario estricto
+14,Cusco,2018,atenciones_mayores_15,,782150,1638028,Excluir únicamente esta celda del escenario estricto
+15,Huancavelica,2019,tamizaje_dm_pat,65,8,54,Excluir únicamente esta celda del escenario estricto
+15,Huancavelica,2019,casos_tb_dm,2,84,2,Excluir únicamente esta celda del escenario estricto
+16,Huánuco,2019,tamizaje_dm_pat,420,72,354,Excluir únicamente esta celda del escenario estricto
+16,Huánuco,2019,casos_tb_dm,47,520,54,Excluir únicamente esta celda del escenario estricto
+17,Ica,2019,tamizaje_dm_pat,943,134,1099,Excluir únicamente esta celda del escenario estricto
+17,Ica,2019,casos_tb_dm,103,1278,116,Excluir únicamente esta celda del escenario estricto
+18,Junín,2019,tamizaje_dm_pat,684,53,559,Excluir únicamente esta celda del escenario estricto
+18,Junín,2019,casos_tb_dm,56,776,72,Excluir únicamente esta celda del escenario estricto
+19,La Libertad,2019,tamizaje_dm_pat,1561,210,1070,Excluir únicamente esta celda del escenario estricto
+19,La Libertad,2019,casos_tb_dm,191,1570,169,Excluir únicamente esta celda del escenario estricto
+20,Lambayeque,2019,tamizaje_dm_pat,911,128,594,Excluir únicamente esta celda del escenario estricto
+20,Lambayeque,2019,casos_tb_dm,93,1118,102,Excluir únicamente esta celda del escenario estricto
+21,Lima,2019,tamizaje_dm_pat,14735,1533,12963,Excluir únicamente esta celda del escenario estricto
+21,Lima,2019,casos_tb_dm,1408,17362,1296,Excluir únicamente esta celda del escenario estricto
+22,Loreto,2019,tamizaje_dm_pat,1224,227,1239,Excluir únicamente esta celda del escenario estricto
+22,Loreto,2019,casos_tb_dm,250,1494,175,Excluir únicamente esta celda del escenario estricto
+23,Madre de Dios,2019,tamizaje_dm_pat,250,54,213,Excluir únicamente esta celda del escenario estricto
+23,Madre de Dios,2019,casos_tb_dm,37,273,44,Excluir únicamente esta celda del escenario estricto
+24,Moquegua,2019,tamizaje_dm_pat,182,30,158,Excluir únicamente esta celda del escenario estricto
+24,Moquegua,2019,casos_tb_dm,35,181,22,Excluir únicamente esta celda del escenario estricto
+25,Huancavelica,2025,atenciones_mayores_15,1500259,25161294,,Excluir únicamente esta celda del escenario estricto
+26,Huancavelica,2020,poblacion,509117,365317,364450,Excluir únicamente esta celda del escenario estricto
+27,Huánuco,2020,poblacion,889134,760267,764202,Excluir únicamente esta celda del escenario estricto
+28,Ica,2020,poblacion,817965,975182,992621,Excluir únicamente esta celda del escenario estricto
+29,La Libertad,2020,atenciones_mayores_15,3702653,6523482,2821466,Excluir únicamente esta celda del escenario estricto
+30,Moquegua,2025,baciloscopias_dx,27652,12768,,Excluir únicamente esta celda del escenario estricto
+31,Huancavelica,2018,contactos_examinados,,0,32,Excluir únicamente esta celda del escenario estricto
+32,Huancavelica,2021,atenciones_mayores_15,158332,1481208,1403554,Excluir únicamente esta celda del escenario estricto
+33,Pasco,2019,tamizaje_dm_pat,46,13,47,Excluir únicamente esta celda del escenario estricto
+33,Pasco,2019,casos_tb_dm,3,58,4,Excluir únicamente esta celda del escenario estricto
+34,Piura,2019,tamizaje_dm_pat,468,99,439,Excluir únicamente esta celda del escenario estricto
+34,Piura,2019,casos_tb_dm,90,614,56,Excluir únicamente esta celda del escenario estricto
+35,Puno,2019,tamizaje_dm_pat,428,32,290,Excluir únicamente esta celda del escenario estricto
+35,Puno,2019,casos_tb_dm,29,423,35,Excluir únicamente esta celda del escenario estricto
+36,San Martín,2019,tamizaje_dm_pat,312,51,280,Excluir únicamente esta celda del escenario estricto
+36,San Martín,2019,casos_tb_dm,49,355,55,Excluir únicamente esta celda del escenario estricto
+37,Tacna,2019,tamizaje_dm_pat,405,56,399,Excluir únicamente esta celda del escenario estricto
+37,Tacna,2019,casos_tb_dm,54,459,58,Excluir únicamente esta celda del escenario estricto
+38,Tumbes,2019,tamizaje_dm_pat,133,23,141,Excluir únicamente esta celda del escenario estricto
+38,Tumbes,2019,casos_tb_dm,28,132,28,Excluir únicamente esta celda del escenario estricto
+39,Ucayali,2019,tamizaje_dm_pat,868,196,828,Excluir únicamente esta celda del escenario estricto
+39,Ucayali,2019,casos_tb_dm,148,1074,180,Excluir únicamente esta celda del escenario estricto
+40,Tacna,2018,atenciones_mayores_15,,42291,1035580,Excluir únicamente esta celda del escenario estricto
+40,Tacna,2018,sr_identificados,,1931,16756,Excluir únicamente esta celda del escenario estricto
+40,Tacna,2018,baciloscopias_dx,,484,23627,Excluir únicamente esta celda del escenario estricto
+41,Pasco,2020,poblacion,312777,271904,273080,Excluir únicamente esta celda del escenario estricto
+42,Puno,2020,poblacion,1471405,1237997,1243471,Excluir únicamente esta celda del escenario estricto
+43,Tumbes,2025,poblacion,265844,309153,,Excluir únicamente esta celda del escenario estricto
+44,San Martín,2025,atenciones_mayores_15,1350497,764584,,Excluir únicamente esta celda del escenario estricto
+44,San Martín,2025,sr_identificados,20978,14652,,Excluir únicamente esta celda del escenario estricto
+45,Piura,2019,atenciones_mayores_15,1548427,3023509,1935304,Excluir únicamente esta celda del escenario estricto
+46,Ucayali,2020,poblacion,518190,589110,599345,Excluir únicamente esta celda del escenario estricto

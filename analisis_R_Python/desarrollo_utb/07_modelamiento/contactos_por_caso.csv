@@ -1,0 +1,3 @@
+﻿resultado,denominador,escenario,pares,n,territorios,ceros,descartadas,converge,razon,li,ls,p
+contactos_censados,casos_nuevos,Contactos por caso nuevo,154,153,22,0,1,TRUE,0.993808347177551,0.980056732729992,1.00775291667924,0.382317717940595
+contactos_examinados,contactos_censados,Examen entre censados,154,153,22,0,1,TRUE,1.00257973513757,0.992531484322457,1.01272971304753,0.616152775951927

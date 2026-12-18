@@ -1,0 +1,14 @@
+﻿codigo,anio,campo,alerta,departamento,anterior,original,siguiente,decision,sigtb,cambio_pct,levantada
+1,2025,atenciones_mayores_15,3,Amazonas,1269359,1927029,,Excluir únicamente esta celda del escenario estricto,1946381,1.00424020603738,FALSE
+2,2024,atenciones_mayores_15,4,Áncash,2434960,4430743,5255777,Excluir únicamente esta celda del escenario estricto,4549635,2.68334227464784,FALSE
+3,2025,atenciones_mayores_15,11,Apurímac,2093772,1361236,,Excluir únicamente esta celda del escenario estricto,1370388,0.672330147013445,FALSE
+5,2025,atenciones_mayores_15,12,Ayacucho,3311577,2425816,,Excluir únicamente esta celda del escenario estricto,2457388,1.30150019622264,FALSE
+8,2018,atenciones_mayores_15,14,Cusco,,782150,1638028,Excluir únicamente esta celda del escenario estricto,782150,0,FALSE
+9,2021,atenciones_mayores_15,32,Huancavelica,158332,1481208,1403554,Excluir únicamente esta celda del escenario estricto,1484181,0.200714551906289,FALSE
+9,2025,atenciones_mayores_15,25,Huancavelica,1500259,25161294,,Excluir únicamente esta celda del escenario estricto,1585064,-93.7003875873793,TRUE
+13,2020,atenciones_mayores_15,29,La Libertad,3702653,6523482,2821466,Excluir únicamente esta celda del escenario estricto,6524515,0.0158351015608016,FALSE
+20,2019,atenciones_mayores_15,45,Piura,1548427,3023509,1935304,Excluir únicamente esta celda del escenario estricto,3038214,0.486355423450036,FALSE
+22,2025,atenciones_mayores_15,44,San Martín,1350497,764584,,Excluir únicamente esta celda del escenario estricto,886173,15.9026346353049,FALSE
+22,2025,sr_identificados,44,San Martín,20978,14652,,Excluir únicamente esta celda del escenario estricto,16284,11.1384111384111,FALSE
+23,2018,atenciones_mayores_15,40,Tacna,,42291,1035580,Excluir únicamente esta celda del escenario estricto,42291,0,FALSE
+23,2018,sr_identificados,40,Tacna,,1931,16756,Excluir únicamente esta celda del escenario estricto,1931,0,FALSE

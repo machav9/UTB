@@ -1,0 +1,18 @@
+suppressMessages({library(dplyr);library(tidyr);library(sf)})
+setwd("C:/Users/mario/OneDrive/Documentos/Diplomado/Capstone/UTB"); sp <- "C:/Users/mario/AppData/Local/Temp/claude/14a2e8d69ec9e4b4/7178e4a7-1a9c-4613-812e-0a699bdfb73c/scratchpad/dist/"
+nrm <- function(x) toupper(trimws(gsub("\\s+"," ",iconv(x,"UTF-8","ASCII//TRANSLIT"))))
+x <- readRDS(paste0(sp,"atenc_raw.rds"))
+L <- x %>% pivot_longer(m1:m12, names_to="mes", values_to="v") %>% mutate(mes=as.integer(sub("m","",mes)), anio=as.integer(anio), v=suppressWarnings(as.numeric(v)))
+L <- L %>% mutate(ind=recode(ind, "ATENCMY15A"="atenc","SRI"="sri","SREx"="srex","SRExBK(+)"="bk","SREx con bacteriologia confirmada"="bkc")) %>% filter(ind %in% c("atenc","sri","srex"))
+L <- L %>% mutate(dep=nrm(dep), prov=nrm(prov), dist=nrm(dist), renaes=as.character(renaes))
+s <- st_read("TB_FINAL/UTB/distritospe/peru_dist.shp", quiet=TRUE) %>% st_drop_geometry() %>% transmute(ubigeo, dep=nrm(departamen), prov=nrm(provincia), dist=nrm(distrito))
+m <- L %>% distinct(dep,prov,dist) %>% left_join(s, by=c("dep","prov","dist"))
+cat("combinaciones dep-prov-dist:", nrow(m), " sin ubigeo:", sum(is.na(m$ubigeo)), "\n")
+# segundo intento: solo dep+dist unico
+s2 <- s %>% group_by(dep,dist) %>% filter(n()==1) %>% ungroup() %>% select(dep,dist,ub2=ubigeo)
+m <- m %>% left_join(s2, by=c("dep","dist")) %>% mutate(ubigeo=coalesce(ubigeo,ub2)) %>% select(dep,prov,dist,ubigeo)
+cat("sin ubigeo tras 2o intento:", sum(is.na(m$ubigeo)), "\n"); print(head(m[is.na(m$ubigeo),],15))
+L <- L %>% left_join(m, by=c("dep","prov","dist"))
+cat("filas sin ubigeo (%):", round(100*mean(is.na(L$ubigeo)),2), "\n")
+print(table(L$dep)[1:30])
+saveRDS(L, paste0(sp,"atenc_long.rds"))

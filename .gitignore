@@ -1,0 +1,19 @@
+# Datos individuales y fuentes restringidas: nunca subir
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.zip
+*SAIP*
+*saip*
+*listado*
+data/
+datos_individuales/
+# Claves y sesión
+.env
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+rsconnect/
+*.bak*

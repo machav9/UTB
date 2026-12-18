@@ -1,0 +1,151 @@
+﻿codigo,departamento,corte,evaluacion,puntaje,puesto,puesto_dengue,faltantes,caidas,deterioro,estado
+01,Amazonas,2019,2020,35.84656085,6.0,6.0,,1.0,0.0,Sin alerta ni deterioro
+02,Áncash,2019,2020,,,,semanal,1.0,0.0,Sin puntaje
+03,Apurímac,2019,2020,,,,semanal,2.0,1.0,Sin puntaje
+04,Arequipa,2019,2020,,,,semanal,3.0,1.0,Sin puntaje
+05,Ayacucho,2019,2020,,,,semanal,3.0,1.0,Sin puntaje
+06,Cajamarca,2019,2020,,,,semanal,2.0,1.0,Sin puntaje
+07,Callao,2019,2020,,,,semanal,1.0,0.0,Sin puntaje
+08,Cusco,2019,2020,,,,semanal,3.0,1.0,Sin puntaje
+09,Huancavelica,2019,2020,,,,semanal,1.0,0.0,Sin puntaje
+10,Huánuco,2019,2020,33.33333333,7.0,8.0,,2.0,1.0,No detectado
+11,Ica,2019,2020,,,,semanal,3.0,1.0,Sin puntaje
+12,Junín,2019,2020,29.62962963,8.0,7.0,,1.0,0.0,Sin alerta ni deterioro
+13,La Libertad,2019,2020,,,,semanal,,,Sin puntaje
+14,Lambayeque,2019,2020,,,,semanal,3.0,1.0,Sin puntaje
+15,Lima,2019,2020,,,,semanal,2.0,1.0,Sin puntaje
+16,Loreto,2019,2020,74.6031746,1.0,3.0,,2.0,1.0,Detectado
+17,Madre de Dios,2019,2020,48.67724868,5.0,1.0,,2.0,1.0,Detectado
+18,Moquegua,2019,2020,,,,semanal,3.0,1.0,Sin puntaje
+19,Pasco,2019,2020,,,,semanal,2.0,1.0,Sin puntaje
+20,Piura,2019,2020,,,,semanal|captacion,,,Sin puntaje
+21,Puno,2019,2020,,,,semanal,2.0,1.0,Sin puntaje
+22,San Martín,2019,2020,66.93121693,2.0,2.0,,2.0,1.0,Detectado
+23,Tacna,2019,2020,,,,semanal,2.0,1.0,Sin puntaje
+24,Tumbes,2019,2020,49.6031746,4.0,4.0,,1.0,0.0,Alerta sin deterioro
+25,Ucayali,2019,2020,61.37566138,3.0,5.0,,2.0,1.0,Detectado
+01,Amazonas,2020,2021,24.76851852,9.0,8.0,,3.0,1.0,No detectado
+02,Áncash,2020,2021,,,,semanal,3.0,1.0,Sin puntaje
+03,Apurímac,2020,2021,,,,semanal,2.0,1.0,Sin puntaje
+04,Arequipa,2020,2021,,,,semanal,3.0,1.0,Sin puntaje
+05,Ayacucho,2020,2021,53.7037037,4.0,3.0,,0.0,0.0,Alerta sin deterioro
+06,Cajamarca,2020,2021,27.77777778,8.0,9.0,,2.0,1.0,No detectado
+07,Callao,2020,2021,,,,semanal,3.0,1.0,Sin puntaje
+08,Cusco,2020,2021,41.89814815,7.0,7.0,,2.0,1.0,No detectado
+09,Huancavelica,2020,2021,,,,semanal|diagnostico|enfermeria_10mil|medicos_10mil,,,Sin puntaje
+10,Huánuco,2020,2021,,,,semanal|diagnostico|enfermeria_10mil|medicos_10mil,3.0,1.0,Sin puntaje
+11,Ica,2020,2021,,,,semanal|diagnostico|enfermeria_10mil|medicos_10mil,0.0,0.0,Sin puntaje
+12,Junín,2020,2021,45.37037037,6.0,6.0,,3.0,1.0,No detectado
+13,La Libertad,2020,2021,,,,semanal|captacion,,,Sin puntaje
+14,Lambayeque,2020,2021,,,,semanal,2.0,1.0,Sin puntaje
+15,Lima,2020,2021,,,,semanal,2.0,1.0,Sin puntaje
+16,Loreto,2020,2021,73.95833333,2.0,2.0,,2.0,1.0,Detectado
+17,Madre de Dios,2020,2021,50.0,5.0,4.0,,1.0,0.0,Alerta sin deterioro
+18,Moquegua,2020,2021,,,,semanal,3.0,1.0,Sin puntaje
+19,Pasco,2020,2021,,,,semanal|diagnostico|enfermeria_10mil|medicos_10mil,3.0,1.0,Sin puntaje
+20,Piura,2020,2021,,,,semanal,2.0,1.0,Sin puntaje
+21,Puno,2020,2021,,,,semanal|diagnostico|enfermeria_10mil|medicos_10mil,3.0,1.0,Sin puntaje
+22,San Martín,2020,2021,78.7037037,1.0,1.0,,2.0,1.0,Detectado
+23,Tacna,2020,2021,,,,semanal,3.0,1.0,Sin puntaje
+24,Tumbes,2020,2021,53.81944444,3.0,5.0,,1.0,0.0,Alerta sin deterioro
+25,Ucayali,2020,2021,,,,semanal|diagnostico|enfermeria_10mil|medicos_10mil,1.0,0.0,Sin puntaje
+01,Amazonas,2021,2022,59.44444444,4.0,4.0,,0.0,0.0,Alerta sin deterioro
+02,Áncash,2021,2022,,,,semanal,0.0,0.0,Sin puntaje
+03,Apurímac,2021,2022,,,,semanal,1.0,0.0,Sin puntaje
+04,Arequipa,2021,2022,,,,semanal,1.0,0.0,Sin puntaje
+05,Ayacucho,2021,2022,39.56790123,12.0,10.0,,1.0,0.0,Sin alerta ni deterioro
+06,Cajamarca,2021,2022,42.4691358,10.0,9.0,,0.0,0.0,Sin alerta ni deterioro
+07,Callao,2021,2022,,,,semanal,2.0,1.0,Sin puntaje
+08,Cusco,2021,2022,37.03703704,14.0,12.0,,0.0,0.0,Sin alerta ni deterioro
+09,Huancavelica,2021,2022,,,,semanal|captacion,,,Sin puntaje
+10,Huánuco,2021,2022,49.62962963,8.0,8.0,,2.0,1.0,No detectado
+11,Ica,2021,2022,35.18518519,15.0,14.0,,1.0,0.0,Sin alerta ni deterioro
+12,Junín,2021,2022,58.45679012,5.0,5.0,,1.0,0.0,Alerta sin deterioro
+13,La Libertad,2021,2022,,,,semanal,2.0,1.0,Sin puntaje
+14,Lambayeque,2021,2022,41.91358025,11.0,16.0,,1.0,0.0,Sin alerta ni deterioro
+15,Lima,2021,2022,,,,semanal,3.0,1.0,Sin puntaje
+16,Loreto,2021,2022,67.83950617,3.0,7.0,,2.0,1.0,Detectado
+17,Madre de Dios,2021,2022,57.65432099,6.0,2.0,,1.0,0.0,Sin alerta ni deterioro
+18,Moquegua,2021,2022,,,,semanal,1.0,0.0,Sin puntaje
+19,Pasco,2021,2022,50.24691358,7.0,6.0,,0.0,0.0,Sin alerta ni deterioro
+20,Piura,2021,2022,43.88888889,9.0,13.0,,1.0,0.0,Sin alerta ni deterioro
+21,Puno,2021,2022,32.40740741,16.0,15.0,,2.0,1.0,No detectado
+22,San Martín,2021,2022,76.91358025,1.0,1.0,,1.0,0.0,Alerta sin deterioro
+23,Tacna,2021,2022,,,,semanal,2.0,1.0,Sin puntaje
+24,Tumbes,2021,2022,37.59259259,13.0,11.0,,2.0,1.0,No detectado
+25,Ucayali,2021,2022,69.75308642,2.0,3.0,,1.0,0.0,Alerta sin deterioro
+01,Amazonas,2022,2023,56.63580247,5.0,3.0,,0.0,0.0,Alerta sin deterioro
+02,Áncash,2022,2023,,,,semanal,0.0,0.0,Sin puntaje
+03,Apurímac,2022,2023,,,,semanal,0.0,0.0,Sin puntaje
+04,Arequipa,2022,2023,,,,semanal,1.0,0.0,Sin puntaje
+05,Ayacucho,2022,2023,34.9537037,12.0,9.0,,1.0,0.0,Sin alerta ni deterioro
+06,Cajamarca,2022,2023,38.58024691,10.0,10.0,,1.0,0.0,Sin alerta ni deterioro
+07,Callao,2022,2023,,,,semanal,1.0,0.0,Sin puntaje
+08,Cusco,2022,2023,37.96296296,11.0,8.0,,0.0,0.0,Sin alerta ni deterioro
+09,Huancavelica,2022,2023,,,,semanal,1.0,0.0,Sin puntaje
+10,Huánuco,2022,2023,52.70061728,6.0,7.0,,1.0,0.0,Sin alerta ni deterioro
+11,Ica,2022,2023,30.32407407,13.0,12.0,,3.0,1.0,No detectado
+12,Junín,2022,2023,46.52777778,7.0,5.0,,2.0,1.0,No detectado
+13,La Libertad,2022,2023,,,,semanal,0.0,0.0,Sin puntaje
+14,Lambayeque,2022,2023,42.28395062,8.0,13.0,,0.0,0.0,Sin alerta ni deterioro
+15,Lima,2022,2023,,,,semanal,3.0,1.0,Sin puntaje
+16,Loreto,2022,2023,76.38888889,1.0,2.0,,2.0,1.0,Detectado
+17,Madre de Dios,2022,2023,58.95061728,4.0,1.0,,2.0,1.0,Detectado
+18,Moquegua,2022,2023,,,,semanal,0.0,0.0,Sin puntaje
+19,Pasco,2022,2023,,,,semanal,1.0,0.0,Sin puntaje
+20,Piura,2022,2023,41.74382716,9.0,11.0,,0.0,0.0,Sin alerta ni deterioro
+21,Puno,2022,2023,,,,semanal,1.0,0.0,Sin puntaje
+22,San Martín,2022,2023,62.57716049,3.0,6.0,,1.0,0.0,Alerta sin deterioro
+23,Tacna,2022,2023,,,,semanal,0.0,0.0,Sin puntaje
+24,Tumbes,2022,2023,,,,semanal,3.0,1.0,Sin puntaje
+25,Ucayali,2022,2023,70.37037037,2.0,4.0,,2.0,1.0,Detectado
+01,Amazonas,2023,2024,40.99794239,15.0,10.0,,1.0,0.0,Sin alerta ni deterioro
+02,Áncash,2023,2024,46.55349794,12.0,4.0,,,,Sin verificación
+03,Apurímac,2023,2024,,,,semanal,2.0,1.0,Sin puntaje
+04,Arequipa,2023,2024,,,,semanal,2.0,1.0,Sin puntaje
+05,Ayacucho,2023,2024,33.38477366,18.0,14.0,,1.0,0.0,Sin alerta ni deterioro
+06,Cajamarca,2023,2024,33.69341564,17.0,16.0,,1.0,0.0,Sin alerta ni deterioro
+07,Callao,2023,2024,51.38888889,8.0,19.0,,0.0,0.0,Sin alerta ni deterioro
+08,Cusco,2023,2024,28.18930041,19.0,15.0,,1.0,0.0,Sin alerta ni deterioro
+09,Huancavelica,2023,2024,,,,semanal,1.0,0.0,Sin puntaje
+10,Huánuco,2023,2024,42.84979424,14.0,17.0,,1.0,0.0,Sin alerta ni deterioro
+11,Ica,2023,2024,49.22839506,10.0,8.0,,2.0,1.0,No detectado
+12,Junín,2023,2024,39.19753086,16.0,13.0,,1.0,0.0,Sin alerta ni deterioro
+13,La Libertad,2023,2024,64.81481481,3.0,7.0,,2.0,1.0,Detectado
+14,Lambayeque,2023,2024,52.67489712,7.0,9.0,,2.0,1.0,No detectado
+15,Lima,2023,2024,45.83333333,13.0,18.0,,2.0,1.0,No detectado
+16,Loreto,2023,2024,61.21399177,5.0,12.0,,2.0,1.0,Detectado
+17,Madre de Dios,2023,2024,48.19958848,11.0,11.0,,1.0,0.0,Sin alerta ni deterioro
+18,Moquegua,2023,2024,,,,semanal,3.0,1.0,Sin puntaje
+19,Pasco,2023,2024,50.41152263,9.0,3.0,,0.0,0.0,Sin alerta ni deterioro
+20,Piura,2023,2024,55.65843621,6.0,6.0,,0.0,0.0,Sin alerta ni deterioro
+21,Puno,2023,2024,,,,semanal,1.0,0.0,Sin puntaje
+22,San Martín,2023,2024,64.71193416,4.0,2.0,,2.0,1.0,Detectado
+23,Tacna,2023,2024,,,,semanal,1.0,0.0,Sin puntaje
+24,Tumbes,2023,2024,67.48971193,2.0,1.0,,1.0,0.0,Alerta sin deterioro
+25,Ucayali,2023,2024,73.50823045,1.0,5.0,,3.0,1.0,Detectado
+01,Amazonas,2024,2025,57.44444444,5.0,3.0,,,,Sin verificación
+02,Áncash,2024,2025,,,,captacion,,,Sin puntaje
+03,Apurímac,2024,2025,,,,semanal,,,Sin puntaje
+04,Arequipa,2024,2025,,,,semanal,2.0,1.0,Sin puntaje
+05,Ayacucho,2024,2025,28.83333333,15.0,13.0,,,,Sin verificación
+06,Cajamarca,2024,2025,40.88888889,13.0,11.0,,1.0,0.0,Sin alerta ni deterioro
+07,Callao,2024,2025,,,,semanal,1.0,0.0,Sin puntaje
+08,Cusco,2024,2025,23.44444444,16.0,15.0,,3.0,1.0,No detectado
+09,Huancavelica,2024,2025,,,,semanal,,,Sin puntaje
+10,Huánuco,2024,2025,55.33333333,7.0,8.0,,1.0,0.0,Sin alerta ni deterioro
+11,Ica,2024,2025,,,,semanal,2.0,1.0,Sin puntaje
+12,Junín,2024,2025,44.55555556,10.0,7.0,,1.0,0.0,Sin alerta ni deterioro
+13,La Libertad,2024,2025,53.27777778,8.0,14.0,,2.0,1.0,No detectado
+14,Lambayeque,2024,2025,48.77777778,9.0,12.0,,2.0,1.0,No detectado
+15,Lima,2024,2025,41.27777778,12.0,16.0,,2.0,1.0,No detectado
+16,Loreto,2024,2025,73.61111111,1.0,1.0,,2.0,1.0,Detectado
+17,Madre de Dios,2024,2025,38.22222222,14.0,10.0,,3.0,1.0,No detectado
+18,Moquegua,2024,2025,,,,semanal,1.0,0.0,Sin puntaje
+19,Pasco,2024,2025,42.77777778,11.0,6.0,,2.0,1.0,No detectado
+20,Piura,2024,2025,56.0,6.0,4.0,,2.0,1.0,No detectado
+21,Puno,2024,2025,,,,semanal,0.0,0.0,Sin puntaje
+22,San Martín,2024,2025,68.77777778,2.0,2.0,,,,Sin verificación
+23,Tacna,2024,2025,,,,semanal,3.0,1.0,Sin puntaje
+24,Tumbes,2024,2025,63.5,3.0,5.0,,0.0,0.0,Alerta sin deterioro
+25,Ucayali,2024,2025,63.27777778,4.0,9.0,,1.0,0.0,Alerta sin deterioro

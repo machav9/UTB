@@ -1,0 +1,14 @@
+# Modelamiento del desplazamiento de actividades de TB
+Corte del 13 de diciembre de 2026. Abrir Informe_modelos.html en un navegador. Los gráficos están incorporados al documento. El informe es una interpretación de los resultados de esta entrega y debe revisarse si cambian las fuentes.
+
+## Reproducción
+Conservar la estructura de directorios de UTB. En desarrollo_utb/07_modelamiento ejecutar Rscript modelos.R y después python3 informe.py. Se requieren R, data.table, fixest y Python 3. Ver entorno.txt y huellas.json. Los cuatro paneles requeridos se incluyen en la carpeta hermana 05_paneles del ZIP. El código fija semillas para los bootstrap. El reporte y sus datos son locales, sin conexión a la API.
+
+## Lectura de resultados
+- principal.csv presenta resultados lineales por duplicación de 1 + incidencia, IC 95 % agrupados, p nominal y p_wild. Las filas de examen y contactos incluyen p_holm sobre p nominal. r2_intra es la proporción explicada de la variación restante al descontar efectos fijos.
+- muestras.csv conserva los 200 departamento-años con estado de inclusión para cada resultado. muestra_principal.csv permite reconstruir la pendiente a partir de residuos. Los códigos se deben importar como texto.
+- sensibilidad.csv contiene escenarios lineales para cinco resultados. El rezago se estima sobre la intersección con incidencia contemporánea. Las muestras cambian según disponibilidad. influencia.csv retira un departamento por turno de la muestra principal. No interpreta coeficientes propios de cada departamento.
+- conteos.csv presenta las razones de tasas. El ajuste de Holm para los siete conteos poblacionales es una comprobación posterior. Se mantienen los demás contrastes como exploratorios. robustez_conteos.csv y contactos_por_caso.csv amplían los resultados. Los modelos no enlazan casos individuales con sus contactos.
+- interacciones.csv presenta pendientes al P25, mediana y P75 del modificador previo, cada uno con IC. beta_sin_interaccion corresponde al modelo simple con la misma muestra. curva.csv incluye las diferencias respecto del P50 de presión y su envolvente al retirar territorios. Los nodos permanecen fijos en estas exclusiones.
+- comparacion_picos.csv usa las mismas observaciones para contrastar la tasa anual con el pico de cuatro semanas, por nivel de cobertura. No se imputan semanas ausentes. soporte_duracion.csv documenta cuántas semanas tuvieron historia estacional disponible. duracion_exploratoria.csv y duracion_cobertura.csv usan como exposición el número de semanas sobre el P90 por cada bloque de cuatro. Las semanas no necesitan ser consecutivas. El control adicional por incidencia anual evalúa información incremental.
+- La serie anual solo permite estudiar asociaciones ecológicas. No permite inferir la semana de desplazamiento ni el traslado efectivo de personal. Los pesos de priorización no forman parte de esta estimación.

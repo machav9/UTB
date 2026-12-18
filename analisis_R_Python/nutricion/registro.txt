@@ -1,0 +1,73 @@
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+2015 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 39863 23.68274 89.95588
+edad_elegible medidas_18_49       medidos    analizados 
+        27087             2         13608         13608 
+2016 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 44919 21.60123 91.06888
+edad_elegible medidas_18_49       medidos    analizados 
+        25869             0         12799         12799 
+2017 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 43545 20.96345 91.46426
+edad_elegible medidas_18_49       medidos    analizados 
+        26442             0         13011         13011 
+2018 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 47700 19.74267 91.72762
+edad_elegible medidas_18_49       medidos    analizados 
+        27710             0         13464         13464 
+2019 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 43868 18.45508 92.46926
+edad_elegible medidas_18_49       medidos    analizados 
+        26479         13472         26337         26329 
+2020 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 53423 17.45433 93.72572
+edad_elegible medidas_18_49       medidos    analizados 
+        25509          8534         17514         17504 
+2021 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 43524 17.07111 92.88947
+edad_elegible medidas_18_49       medidos    analizados 
+        26179         13424         25769         25705 
+2022 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 44122 17.08707 93.41771
+edad_elegible medidas_18_49       medidos    analizados 
+        25916         13182         25691         25592 
+2023 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 44378 17.19884 93.34829
+edad_elegible medidas_18_49       medidos    analizados 
+        25573         13116         25314         25217 
+2024 
+       n     nbi      luz
+   <int>   <num>    <num>
+1: 44731 16.5237 93.59473
+edad_elegible medidas_18_49       medidos    analizados 
+        24843         12643         24511         24411 
+2025 
+       n      nbi      luz
+   <int>    <num>    <num>
+1: 44599 16.73788 93.75408
+edad_elegible medidas_18_49       medidos    analizados 
+        23602         12231         23204         23082 

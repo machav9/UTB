@@ -1,0 +1,201 @@
+﻿codigo,departamento,anio,incidencia,captacion,campos_en_revision,muestra_captacion,muestra_examen,muestra_contactos,muestra_diagnostico,muestra_tpi
+01,Amazonas,2018,25.5971293641,2.641707079,"",Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2019,38.4038066603,3.483488421,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2020,204.542579064,2.114543688,"",Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2021,549.893108579,0.9049407471,"",Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2022,816.053542243,1.451667816,"",Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2023,748.555409348,1.832792333,"",Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2024,348.704369034,1.557479011,"",Incluida,Incluida,Incluida,Incluida,Incluida
+01,Amazonas,2025,453.119394561,,atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2018,0.514499452058,4.368035475,"",Incluida,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2019,1.70683999058,4.375377548,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2020,,2.065975376,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+02,Áncash,2021,2.34924555657,1.617716137,"",Incluida,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2022,181.643889906,3.664952942,"",Incluida,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2023,968.576513224,4.481223511,"",Incluida,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2024,1563.84341424,,atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+02,Áncash,2025,1.59106857841,1.521735036,"",Incluida,Incluida,Incluida,Incluida,Incluida
+03,Apurímac,2018,,2.369523156,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+03,Apurímac,2019,,2.574377525,tamizaje_dm_pat|casos_tb_dm,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+03,Apurímac,2020,,1.342790915,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+03,Apurímac,2021,,1.046268675,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+03,Apurímac,2022,,1.792244216,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+03,Apurímac,2023,,2.120072916,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+03,Apurímac,2024,2.52914262065,1.566598464,"",Único año,Incluida,Incluida,Incluida,Incluida
+03,Apurímac,2025,0.476475226862,,atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+04,Arequipa,2018,,4.44788215,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+04,Arequipa,2019,,4.400692172,tamizaje_dm_pat|casos_tb_dm,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+04,Arequipa,2020,,2.002219629,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+04,Arequipa,2021,0.460012735781,1.123099171,"",Incluida,Incluida,Incluida,Incluida,Incluida
+04,Arequipa,2022,,1.629852217,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+04,Arequipa,2023,,2.359397703,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+04,Arequipa,2024,1.31736519433,2.205673431,"",Incluida,Incluida,Incluida,Incluida,Incluida
+04,Arequipa,2025,,2.255590635,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+05,Ayacucho,2018,28.4083717503,3.253253021,"",Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2019,13.2195248207,3.292646656,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2020,236.900509269,1.613452236,"",Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2021,246.923845598,1.735761962,"",Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2022,118.608668747,2.295008234,"",Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2023,103.28413838,2.911860185,"",Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2024,53.0892206884,2.438022731,"",Incluida,Incluida,Incluida,Incluida,Incluida
+05,Ayacucho,2025,5.80279426862,,atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2018,0.389609377638,3.425209825,"",Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2019,25.7921695492,3.509837712,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2020,18.2979973323,1.648349625,"",Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2021,274.306717953,1.691092029,"",Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2022,251.494349152,2.148522975,"",Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2023,509.307455329,2.384098256,"",Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2024,196.854608712,2.032883721,"",Incluida,Incluida,Incluida,Incluida,Incluida
+06,Cajamarca,2025,435.105805115,2.509658765,"",Incluida,Incluida,Incluida,Incluida,Incluida
+07,Callao,2018,,3.581998158,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+07,Callao,2019,,2.623991561,tamizaje_dm_pat|casos_tb_dm,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+07,Callao,2020,0.354028042561,1.693128378,"",Incluida,Incluida,Incluida,Incluida,Incluida
+07,Callao,2021,0.784213947506,1.311246997,"",Incluida,Incluida,Incluida,Incluida,Incluida
+07,Callao,2022,0.690690016594,1.07382976,"",Incluida,Incluida,Incluida,Incluida,Incluida
+07,Callao,2023,197.899377071,1.087155721,"",Incluida,Incluida,Incluida,Incluida,Incluida
+07,Callao,2024,479.473678511,1.13707191,"",Incluida,Incluida,Incluida,Incluida,Incluida
+07,Callao,2025,7.00517976024,1.251164384,"",Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2018,5.90037478583,,atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2019,4.01077561716,5.286539668,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2020,184.146049408,1.464795992,"",Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2021,144.439059761,1.54847051,"",Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2022,270.092825174,2.433813068,"",Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2023,188.506142577,2.851496125,"",Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2024,149.42820983,2.871713911,"",Incluida,Incluida,Incluida,Incluida,Incluida
+08,Cusco,2025,39.326319301,2.42816318,"",Incluida,Incluida,Incluida,Incluida,Incluida
+09,Huancavelica,2018,,2.421217229,contactos_examinados,Sin exposición,Sin exposición,Faltan ambos,Sin exposición,Sin exposición
+09,Huancavelica,2019,,1.589911442,tamizaje_dm_pat|casos_tb_dm,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+09,Huancavelica,2020,,1.40653816,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+09,Huancavelica,2021,,,atenciones_mayores_15,Faltan ambos,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+09,Huancavelica,2022,,1.92831911,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+09,Huancavelica,2023,,2.075431585,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+09,Huancavelica,2024,,2.222482918,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+09,Huancavelica,2025,,,atenciones_mayores_15,Faltan ambos,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+10,Huánuco,2018,2.84673519328,2.870825682,"",Incluida,Incluida,Incluida,Incluida,Incluida
+10,Huánuco,2019,3.93641453369,2.699654081,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+10,Huánuco,2020,,1.831585989,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+10,Huánuco,2021,367.834682453,1.352463456,"",Incluida,Incluida,Incluida,Incluida,Incluida
+10,Huánuco,2022,209.683947898,1.666135755,"",Incluida,Incluida,Incluida,Incluida,Incluida
+10,Huánuco,2023,302.644384946,1.613361214,"",Incluida,Incluida,Incluida,Incluida,Incluida
+10,Huánuco,2024,100.386130393,1.386215398,"",Incluida,Incluida,Incluida,Incluida,Incluida
+10,Huánuco,2025,70.0768003853,1.667802257,"",Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2018,15.67489043,4.130878124,"",Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2019,6.23498560452,4.743259492,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2020,,2.550632591,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+11,Ica,2021,423.928165936,3.214806067,"",Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2022,508.271407334,4.38846893,"",Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2023,1626.55731137,3.381381281,"",Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2024,2839.13026834,2.43521208,"",Incluida,Incluida,Incluida,Incluida,Incluida
+11,Ica,2025,48.0555341767,1.971097368,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2018,3.69582089617,4.485650218,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2019,34.680001439,3.677166206,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2020,274.556783235,1.867821685,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2021,370.478740052,1.348173135,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2022,305.624460544,1.523515726,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2023,258.974216151,1.660328326,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2024,237.634583501,1.666842937,"",Incluida,Incluida,Incluida,Incluida,Incluida
+12,Junín,2025,122.008901515,1.695562767,"",Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2018,0.155585762243,2.748040253,"",Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2019,18.7079358962,2.515547636,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2020,19.3378425215,,atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2021,12.810702315,1.379920935,"",Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2022,7.88654667107,1.727682026,"",Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2023,1257.53873164,1.761139179,"",Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2024,2302.69529398,1.434008278,"",Incluida,Incluida,Incluida,Incluida,Incluida
+13,La Libertad,2025,9.62025878496,1.175075408,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2018,0.309929281886,1.937898327,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2019,59.1979826558,1.846594969,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2020,43.3328120172,1.311701655,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2021,63.5511764129,0.9883634995,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2022,178.298941415,1.657355134,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2023,2319.71343502,2.049678652,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2024,679.004282726,1.990831117,"",Incluida,Incluida,Incluida,Incluida,Incluida
+14,Lambayeque,2025,49.3577307092,1.989476759,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2018,0.106815208427,3.984540255,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2019,0.439839221553,5.122248848,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2020,3.29304217823,3.943786766,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2021,11.0295480666,3.441065981,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2022,8.52898938023,2.960621358,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2023,275.148466926,2.888499155,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2024,780.852304236,2.094532703,"",Incluida,Incluida,Incluida,Incluida,Incluida
+15,Lima,2025,14.5004051378,2.529203354,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2018,171.608003505,2.960162838,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2019,236.307918403,2.529078845,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2020,759.080500487,2.419634404,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2021,492.313082246,3.178617382,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2022,853.332211618,2.936838916,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2023,619.560490452,2.888074557,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2024,764.10575927,2.809130759,"",Incluida,Incluida,Incluida,Incluida,Incluida
+16,Loreto,2025,572.489947238,2.767681322,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2018,840.278912676,4.906973378,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2019,4926.05589256,4.989119189,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2020,1860.06639396,4.880840502,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2021,749.4827276,5.234380122,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2022,1935.92981523,6.282287474,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2023,968.129571578,6.409213676,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2024,258.087596463,5.383323751,"",Incluida,Incluida,Incluida,Incluida,Incluida
+17,Madre de Dios,2025,151.997205517,5.315541064,"",Incluida,Incluida,Incluida,Incluida,Incluida
+18,Moquegua,2018,0.537530370466,5.065633799,"",Único año,Único año,Único año,Único año,Único año
+18,Moquegua,2019,,5.328596521,tamizaje_dm_pat|casos_tb_dm,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+18,Moquegua,2020,,2.951474092,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+18,Moquegua,2021,,1.318885449,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+18,Moquegua,2022,,1.842851124,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+18,Moquegua,2023,,2.50707932,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+18,Moquegua,2024,,2.239810068,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+18,Moquegua,2025,,2.365575255,baciloscopias_dx,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+19,Pasco,2018,0.965940923053,3.214305008,"",Incluida,Incluida,Incluida,Incluida,Incluida
+19,Pasco,2019,11.5097977153,2.443800902,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+19,Pasco,2020,,1.073899101,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+19,Pasco,2021,225.574923099,0.7679564616,"",Incluida,Incluida,Incluida,Incluida,Incluida
+19,Pasco,2022,183.493705352,0.9702416202,"",Incluida,Incluida,Incluida,Incluida,Incluida
+19,Pasco,2023,426.296128302,1.41044049,"",Incluida,Incluida,Incluida,Incluida,Incluida
+19,Pasco,2024,258.460513818,1.796146801,"",Incluida,Incluida,Incluida,Incluida,Incluida
+19,Pasco,2025,38.1900199269,1.675923666,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2018,27.8188436899,2.61768879,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2019,3.68053773708,,tamizaje_dm_pat|casos_tb_dm|atenciones_mayores_15,Sin resultado,Incluida,Incluida,Incluida,Incluida
+20,Piura,2020,6.10365271876,1.393011124,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2021,196.212501223,0.9968730392,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2022,576.235080771,1.358023004,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2023,3722.00948337,1.549881211,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2024,1507.91954707,1.632068919,"",Incluida,Incluida,Incluida,Incluida,Incluida
+20,Piura,2025,51.0314334442,2.144749088,"",Incluida,Incluida,Incluida,Incluida,Incluida
+21,Puno,2018,,5.114603054,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+21,Puno,2019,4.41754649468,3.812753807,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+21,Puno,2020,,2.449109518,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+21,Puno,2021,4.10142255026,1.400946565,"",Incluida,Incluida,Incluida,Incluida,Incluida
+21,Puno,2022,2.08366672001,1.187072274,"",Incluida,Incluida,Incluida,Incluida,Incluida
+21,Puno,2023,21.8919749923,1.526436172,"",Incluida,Incluida,Incluida,Incluida,Incluida
+21,Puno,2024,16.6805809821,1.742024636,"",Incluida,Incluida,Incluida,Incluida,Incluida
+21,Puno,2025,,2.263187399,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+22,San Martín,2018,11.2180386061,3.441681727,"",Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2019,222.537423923,2.415192695,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2020,550.770968201,1.465063793,"",Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2021,497.030102565,0.6727379296,"",Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2022,465.251589973,1.155089812,"",Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2023,732.867234027,2.192252466,"",Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2024,1122.24175792,1.553354062,"",Incluida,Incluida,Incluida,Incluida,Incluida
+22,San Martín,2025,1260.20926674,,atenciones_mayores_15|sr_identificados,Sin resultado,Sin resultado,Incluida,Incluida,Incluida
+23,Tacna,2018,,,atenciones_mayores_15|sr_identificados|baciloscopias_dx,Faltan ambos,Faltan ambos,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2019,,1.618030476,tamizaje_dm_pat|casos_tb_dm,Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2020,,0.8052546036,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2021,,0.511628448,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2022,,0.7982554455,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2023,,1.108618535,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2024,,1.181473441,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+23,Tacna,2025,,1.112634204,"",Sin exposición,Sin exposición,Sin exposición,Sin exposición,Sin exposición
+24,Tumbes,2018,26.0109733794,2.387080648,"",Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2019,204.116893084,2.003686243,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2020,1229.7183933,3.172350197,"",Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2021,570.156704925,4.336127061,"",Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2022,278.554751612,2.981401379,"",Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2023,4898.84958746,1.959319828,"",Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2024,1981.2371165,2.301780917,"",Incluida,Incluida,Incluida,Incluida,Incluida
+24,Tumbes,2025,,3.31692814,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+25,Ucayali,2018,61.8686277265,4.020423964,"",Incluida,Incluida,Incluida,Incluida,Incluida
+25,Ucayali,2019,41.1046141377,2.797758774,tamizaje_dm_pat|casos_tb_dm,Incluida,Incluida,Incluida,Incluida,Incluida
+25,Ucayali,2020,,2.598792819,poblacion,Sin exposición,Sin exposición,Sin exposición,Faltan ambos,Sin exposición
+25,Ucayali,2021,523.905263246,3.430661138,"",Incluida,Incluida,Incluida,Incluida,Incluida
+25,Ucayali,2022,786.539486167,3.96927085,"",Incluida,Incluida,Incluida,Incluida,Incluida
+25,Ucayali,2023,1296.46224732,3.861604542,"",Incluida,Incluida,Incluida,Incluida,Incluida
+25,Ucayali,2024,115.42048932,3.476235482,"",Incluida,Incluida,Incluida,Incluida,Incluida
+25,Ucayali,2025,159.764498745,3.61720018,"",Incluida,Incluida,Incluida,Incluida,Incluida

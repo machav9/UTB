@@ -1,0 +1,64 @@
+diff --git a/respaldo/MonitorTB/app.R b/../../MonitorTB/app.R
+index 4f4586d..279bc53 100644
+--- a/respaldo/MonitorTB/app.R
++++ b/../../MonitorTB/app.R
+@@ -30,7 +30,10 @@ ui=fluidPage(lang="es",title="Continuidad TB · Perú",
+  checkboxGroupInput("capas","Ubicaciones",c("Establecimientos de salud"="Salud","Zonas críticas de inundación"="Inundación","Zonas críticas de movimiento en masa"="Movimiento en masa")),uiOutput("cuenta"),p("Seleccione un departamento en el mapa. Amplíe los grupos para ver cada punto y pulse sobre él para leer el detalle."),actionButton("pais","Ver Perú"),p("CENEPRED 2023 · Escenarios de exposición. Los puntos no delimitan áreas inundadas. Las calles requieren internet.")),
+  div(class="mapframe",leafletOutput("geo",height="68vh")))),
+  tab("Dengue","dengue","mosquito",card(h2("Dengue por semana epidemiológica"),uiOutput("denText"),plotOutput("den",height="350px"),uiOutput("denPie"))),
+- tab("Tuberculosis","tb","lungs",card(h2("Continuidad de las actividades de TB"),selectInput("indicador","Indicador anual",namesTB,selectize=F,width="100%"),uiOutput("tbText"),plotOutput("trend",height="325px"),p("Fuente departamental depurada de 2018 a 2025. El cierre de 2025 está pendiente. Los espacios en la serie indican datos ausentes o en revisión.")),card(h2("¿Hay evidencia de desplazamiento?"),uiOutput("efectos"))),
++ tab("Tuberculosis","tb","lungs",card(h2("Continuidad de las actividades de TB"),selectInput("indicador","Indicador anual",namesTB,selectize=F,width="100%"),uiOutput("tbText"),plotOutput("trend",height="325px"),p("SIGTB obtenido por acceso a información pública, 2018 a 2025; 2025 es preliminar. Contactos: base anterior. Los espacios en la serie indican datos ausentes o en revisión.")),
++ card(h2("Serie mensual del SIGTB"),selectInput("serie_m","Indicador mensual",c("Sintomáticos respiratorios identificados"="sri","Captación por 100 atenciones"="captacion","Casos de TB por mes de diagnóstico"="casos"),selectize=F,width="100%"),plotOutput("mensual",height="300px"),uiOutput("mensual_nota")),
++ card(h2("Tratamiento y contactos"),uiOutput("extra")),
++ card(h2("¿Hay evidencia de desplazamiento?"),uiOutput("efectos"))),
+  tab("Validación","validacion","chart-line",card(h2("¿Qué utilidad tuvo anticipar el deterioro?"),note("Evaluación retrospectiva nacional · 2023–2025. El evento es una caída de al menos dos de los tres procesos de TB al año siguiente. Esta pestaña no emite alertas actuales."),uiOutput("historico"),radioButtons("k","Departamentos seleccionados por año",c(3,5,10),selected=5,inline=T),uiOutput("cupos")),
+  card(h2("Recalibración y beneficio neto"),uiOutput("cal"),plotOutput("decision",height="310px"),p("El umbral representa el riesgo mínimo que justificaría actuar. El beneficio descuenta las falsas alertas según ese umbral. Se comparan decisiones hipotéticas, sin estimar costos reales ni beneficios clínicos."))),
+  tab("Chat epidemiológico","chat","comments",card(h2("Consultar los resultados"),note("El asistente usa el territorio y la prioridad seleccionados. Envía la consulta y los indicadores agregados a OpenAI. Evite nombres de pacientes, identificadores y claves. Verifique las respuestas antes de tomar decisiones."),
+diff --git a/respaldo/MonitorTB/vistas.R b/../../MonitorTB/vistas.R
+index 368fd6f..3fec1cb 100644
+--- a/respaldo/MonitorTB/vistas.R
++++ b/../../MonitorTB/vistas.R
+@@ -52,24 +52,40 @@ output$trend=renderPlot({
+  validate(need(any(is.finite(serie()$valor)),"Indicador sin datos verificables."))
+  ggplot(serie(),aes(anio,valor))+geom_line(color=wine,linewidth=1,na.rm=T)+geom_point(color=wine,size=3,na.rm=T)+scale_x_continuous(breaks=2018:2025)+labs(x=NULL,y=if(input$indicador=="captacion")"Por 100 atenciones" else "Porcentaje")+classic
+ })
++output$mensual=renderPlot({
++ z=filtro(mensual)[,.(atenciones=sum(atenciones),sri=sum(sri),casos=sum(casos)),by=.(anio,mes)]
++ z[,fecha:=as.Date(sprintf("%d-%02d-01",anio,mes))]
++ z[,valor:=if(input$serie_m=="captacion")100*sri/atenciones else if(input$serie_m=="casos")casos else sri]
++ if(input$serie_m!="casos")z=z[anio<=2025]
++ ggplot(z[is.finite(valor)],aes(fecha,valor))+geom_line(color=wine,linewidth=.9)+scale_x_date(date_breaks="1 year",date_labels="%Y")+labs(x=NULL,y=NULL)+classic
++})
++output$mensual_nota=renderUI(tagList(p("Atenciones en mayores de 15 años y sintomáticos hasta diciembre de 2025; casos hasta junio de 2026, preliminares."),
++ note("Un modelo mensual departamental (2018–2019 y 2023–2025) no encontró asociación entre dengue y sintomáticos identificados: al duplicar el dengue, +0,1 % (IC 95 %: −4,6 a +5,0). No descarta efectos en establecimientos o distritos."),
++ if(code()==22)note("San Martín: los establecimientos que reportan sintomáticos pasaron de 334 (2019) a 62 (2025). Verificar el subregistro antes de interpretar la caída.")))
++output$extra=renderUI({
++ z=if(code()==0)extra[order(departamento)] else extra[codigo==code()]
++ tagList(div(class="scroll",tbl(data.frame(Departamento=z$departamento,"Éxito de tratamiento 2024 (%)"=fmt(z$pct_exito),"Pérdida en seguimiento 2024 (%)"=fmt(z$pct_perdida),"Fallecidos 2024 (%)"=fmt(z$pct_fallecido),"Contactos por caso"=fmt(z$contactos_por_caso,2),"Contactos examinados (%)"=fmt(z$pct_contactos_examinados),check.names=F))),
++ p("Tratamiento: cohorte 2024, TB sensible. Contactos: acumulado 2018 a junio de 2026, sin desagregar por año. No entran en el puntaje."))
++})
+ effects=tbl(data.frame(Proceso=c("Captación","Examen de sintomáticos","Examen de contactos"),Cambio=fmt(ef$beta,3),"Intervalo del 95 %"=paste(fmt(ef$li,3),"a",fmt(ef$ls,3)),check.names=F))
+ output$efectos=renderUI(tagList(p("Modelo conjunto de 2018 a 2025 con efectos fijos de territorio y año. Cambio estimado al duplicar uno más la incidencia anual de dengue, en las unidades de cada indicador."),effects,note("Los tres intervalos incluyen cero. No se identificó una reducción concluyente ni un umbral causal. Estos resultados conjuntos no estiman el efecto de un departamento individual.")))
+ output$historico=renderUI({
+  if(code()){
+  z=filtro(x);if(!nrow(z))return(p("Sin predicciones evaluables para ",lugar()))
+  tbl(data.frame(Año=z$evaluacion,Inicial=fmt(z$probabilidad,3),Recalibrada=fmt(z$ajustada,3),Deterioro=ifelse(is.na(z$evento),"Sin verificar",ifelse(z$evento==1,"Sí","No"))))
+- }else p("56 de 61 predicciones verificadas. Ocurrieron 24 deterioros. Seleccione un departamento para ver su historial.")
++ }else p(paste(sum(!is.na(x$evento)),"de",nrow(x),"predicciones verificadas. Ocurrieron",sum(x$evento,na.rm=T),"deterioros. Seleccione un departamento para ver su historial."))
+ })
+ output$cupos=renderUI({
+  a=u[evaluacion==0 & cupos==as.numeric(input$k)]
+  tagList(tbl(data.frame(Estrategia=a$metodo,Verificados=a$verificados,Aciertos=a$aciertos,"Falsas alertas"=a$falsas,Omitidos=a$omitidos,"Precisión (%)"=fmt(a$vpp*100),"Sensibilidad (%)"=fmt(a$sensibilidad*100),check.names=F)),p("Total de tres años. Se eligieron los puestos antes de excluir resultados sin verificar. La recalibración mantiene el orden del modelo de procesos. La matriz histórica usa dengue anual."))
+ })
+-output$cal=renderUI(tagList(tbl(data.frame(Año=ifelse(m$evaluacion==0,"Conjunto",m$evaluacion),Observado=fmt(m$observada,3),Inicial=fmt(m$original,3),Recalibrado=fmt(m$ajustada,3),"Brier inicial"=fmt(m$brier_inicial,3),"Brier final"=fmt(m$brier_final,3),check.names=F)),note("Cada intercepto se ajustó con predicciones verificadas de años anteriores desde 2022. El error de Brier aumentó de 0,232 a 0,264 y se subestimó el deterioro. Mantener el modelo como experimental.")))
++output$cal=renderUI(tagList(tbl(data.frame(Año=ifelse(m$evaluacion==0,"Conjunto",m$evaluacion),Observado=fmt(m$observada,3),Inicial=fmt(m$original,3),Recalibrado=fmt(m$ajustada,3),"Brier inicial"=fmt(m$brier_inicial,3),"Brier final"=fmt(m$brier_final,3),check.names=F)),note(paste("Cada intercepto se ajustó con predicciones verificadas de años anteriores desde 2022. El error de Brier pasó de",fmt(m[evaluacion==0]$brier_inicial,3),"a",fmt(m[evaluacion==0]$brier_final,3),"y la probabilidad recalibrada media fue",fmt(m[evaluacion==0]$ajustada,3),"frente a",fmt(m[evaluacion==0]$observada,3),"observado. Mantener el modelo como experimental."))))
+ output$decision=renderPlot({
+  z=melt(d[evaluacion==0, .(umbral,inicial,recalibrado,todos,ninguno=as.numeric(ninguno))],id.vars="umbral",measure.vars=c("inicial","recalibrado","todos","ninguno"))
+  ggplot(z,aes(umbral*100,value,color=variable))+geom_line(linewidth=1)+scale_color_manual(values=c(wine,blue,gold,"grey40"),labels=c("Inicial","Recalibrado","Todos","Ninguno"))+labs(x="Umbral de decisión (%)",y="Beneficio neto")+classic+guides(color=guide_legend(nrow=2))
+ })
+-output$fuentes=renderUI(tagList(p("El corte es fijo. La prioridad observada utiliza dengue de las semanas 44–47 de 2026 y la prospectiva usa las semanas 51–52 de 2026 y 1–2 de 2027. Las tasas emplean población de referencia de 2025."),
++output$fuentes=renderUI(tagList(p("Atenciones, sintomáticos respiratorios y casos de TB provienen del SIGTB (acceso a información pública, 2025 preliminar); los contactos, de la base anterior."),
++ p("El corte es fijo. La prioridad observada utiliza dengue de las semanas 44–47 de 2026 y la prospectiva usa las semanas 51–52 de 2026 y 1–2 de 2027. Las tasas emplean población de referencia de 2025."),
+  tbl(data.frame(Dimensión=c("Presión de dengue","Carga de TB","Desempeño de TB","Capacidad sanitaria","Vulnerabilidad social","Nutrición","Exposición ambiental"),"Peso (%)"=c(25,15,20,15,10,5,10),Fuente=c("Dengue observado o modelado","Casos nuevos 2025","Tres procesos de TB 2025","Personal del primer nivel 2026","Pobreza y necesidades básicas insatisfechas 2025","Delgadez 2025, referencial","CENEPRED 2023, población clasificada"),check.names=F)),
+  p("Se combinan percentiles orientados a mayor vulnerabilidad. La estabilidad indica cuántas veces se conserva un lugar entre los cinco primeros al variar los pesos en 5.000 simulaciones. No es una probabilidad de deterioro."),
+  p("De 33.779 registros de establecimientos, 13.322 carecen de coordenadas y seis no se asociaron a un distrito único. El mapa muestra 20.451 ubicaciones del registro, sin confirmar servicios TB activos. Se excluyeron tres puntos críticos sin distrito único. Los límites departamentales están simplificados.")))

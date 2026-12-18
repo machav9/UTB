@@ -1,0 +1,228 @@
+ <section class="m on" id="m-prior" aria-labelledby="h-prior">
+  <h2 id="h-prior" tabindex="-1">¿Dónde priorizar?</h2>
+  <details><summary>Cómo se calcula la prioridad</summary>
+   <p>Cada departamento recibe un puntaje de 0 a 100 que compara sus indicadores con los de los demás departamentos evaluables: más puntos, más prioridad relativa. Se combinan siete criterios con pesos iniciales (dengue 25 %, desempeño de TB 20 %, carga de TB 15 %, capacidad sanitaria 15 %, vulnerabilidad social 10 %, exposición ambiental 10 %, nutrición 5 %). La estabilidad indica en cuántas de 5 000 simulaciones con otros pesos el departamento sigue entre los cinco primeros. No es una probabilidad de deterioro.</p>
+  </details>
+  <div id="mkpi" class="metrics"></div>
+  <div class="cols2">
+   <div><p class="mute">Puntos sobre 100. Un valor mayor indica mayor prioridad relativa dentro del grupo evaluable. Toque una fila para elegir el territorio.</p><div id="mrank"></div></div>
+   <div>
+    <div id="mlect" class="boxc"></div>
+    <div class="boxc"><h3>Pesos y simulaciones</h3><p>Modifique los pesos por experto, aplique la ponderación AHP y ejecute las simulaciones en la pestaña «Expertos». Los pesos actuales se mantienen en todas las pestañas.</p><div class="acts"><button id="mgoexp">Ir a Expertos</button><button id="mcopyp">Copiar prioridad</button></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="m" id="m-conf" aria-labelledby="h-mc">
+  <h2 id="h-mc" tabindex="-1">Expertos · pesos, simulación y matriz completa</h2>
+  <p class="mute">Misma matriz de siete criterios con todas las opciones del análisis. Cada cálculo ejecuta las simulaciones de pesos para los dos periodos de dengue.</p>
+  <div class="acts"><button class="primary" id="mahp" aria-haspopup="dialog">Ponderar como experto (AHP · Saaty)</button></div>
+  <h3>Pesos de los criterios</h3><p class="mute">Se normalizan a 100 %.</p>
+  <div class="wgrid" id="mw"></div>
+  <div class="acts"><button id="mp0">Pesos iniciales</button><button id="mp1">Todos iguales</button><button id="mp2">Sin nutrición</button><button id="mp3">Traer los de la versión simplificada</button></div>
+  <h3>Opciones del análisis</h3>
+  <div class="opts">
+   <div><label for="m-group">Territorios para los percentiles</label><select id="m-group"><option value="independiente">Elegibles en cada periodo</option><option value="comun">Mismo grupo en ambos</option></select></div>
+   <div><label for="m-performance">Desempeño de TB</label><select id="m-performance"><option value="nivel">Niveles de 2025</option><option value="delta">Cambio frente a 2022–2024</option></select></div>
+   <div><label for="m-social">Vulnerabilidad social</label><select id="m-social"><option value="integral">Pobreza monetaria + NBI</option><option value="vivienda">Pobreza + NBI de vivienda</option><option value="doble">Pobreza + hacinamiento</option><option value="nbi">Solo NBI</option><option value="extrema">Solo pobreza extrema</option></select></div>
+   <div><label for="m-env">Exposición ambiental</label><select id="m-env"><option value="pct_solo_clasificados">Solo población clasificada</option><option value="min_pct">Extremo inferior</option><option value="max_pct">Extremo superior</option></select></div>
+   <div><label for="m-N">Simulaciones por periodo</label><select id="m-N"><option>1000</option><option selected>5000</option><option>10000</option><option>20000</option></select></div>
+   <div><label for="m-span">Variación de cada peso</label><select id="m-span"><option value="0.25">±25 %</option><option value="0.5" selected>±50 %</option><option value="0.75">±75 %</option></select></div>
+   <div><label for="m-seed">Semilla</label><input type="number" id="m-seed" value="1234567" min="1" max="4294967295"></div>
+  </div>
+  <p class="mute">La cobertura de la matriz (ampliada o estricta) se elige arriba, junto al territorio y el periodo.</p>
+  <div class="acts"><button class="primary" id="mcalc">Calcular</button><button id="mreset">Restablecer</button></div>
+  <p id="merr" role="status" aria-live="polite" class="mute"></p><p id="mstate" class="note"></p>
+  <h3>Resultados por periodo</h3>
+  <div class="seg"><label for="m-color" class="mute">Color del mapa</label><select id="m-color"><option value="score">Puntaje</option><option value="top">Frecuencia entre los cinco primeros</option></select></div>
+  <ul id="mleg" class="legend"></ul>
+  <div class="cols2"><div><h4>Último observado · 1–28 nov 2026</h4><div id="mobs"></div></div><div><h4>Prospectivo · 20 dic 2026 – 16 ene 2027</h4><div id="mfut"></div></div></div>
+  <div id="mwarn" class="note"></div>
+  <h3>Matriz de prioridad</h3>
+  <div class="seg"><label for="m-view" class="mute">Ver</label><select id="m-view"><option value="0">Último observado (1–28 nov 2026)</option><option value="1">Prospectivo (20 dic 2026 – 16 ene 2027)</option><option value="2">Comparación común</option></select><button id="mcopy">Copiar matriz</button></div>
+  <div id="mmat"></div>
+  <p class="mute">P5–P95 es el intervalo central de puestos simulados. «Top 5» mide la estabilidad ante cambios de pesos; no es una probabilidad de deterioro. Toque un departamento para ver sus aportes.</p>
+  <h3 id="h-mf" tabindex="-1">Ficha detallada</h3>
+  <div class="seg"><select id="m-sel" aria-label="Departamento"></select><select id="m-hor" aria-label="Periodo"><option value="0">Observado</option><option value="1">Prospectivo</option></select></div>
+  <div id="mficha"></div>
+  <h3>Necesidades básicas insatisfechas · ENAHO 2025</h3>
+  <p class="mute">Porcentaje de hogares. El indicador general cuenta una vez a cada hogar con alguna de las cinco necesidades; las categorías se superponen. Un asterisco señala una estimación referencial (CV mayor de 15 %).</p>
+  <div id="mnbi"></div>
+ </section>
+
+ <section class="s on" id="v-resp" aria-labelledby="h-resp">
+  <h2 id="h-resp" tabindex="-1">Respuestas rápidas</h2>
+  <div class="boxc">
+   <h3>1. ¿El dengue desplazó las actividades de tuberculosis?</h3>
+   <p id="r-head"></p>
+   <div class="metrics" id="r-met" aria-label="Cambio estimado durante las epidemias"></div>
+   <p class="mute">Cambio estimado durante las epidemias de dengue de 2023 y 2024, frente a los departamentos sin epidemia (establecimientos que reportan todos los años; 8 departamentos con epidemia usable).</p>
+   <p id="r-dep" class="note"></p>
+   <div class="opts" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end"><div><label for="r-out">Resultado</label><select id="r-out"></select></div><div><label for="r-a">Desde</label><select id="r-a"></select></div><div><label for="r-b">Hasta</label><select id="r-b"></select></div></div>
+   <p class="mute" id="r-t"></p><div id="r-c1"></div><div id="r-c2"></div>
+   <p class="note">El rango de años solo cambia lo que se ve en los gráficos. Los resultados de arriba (series interrumpidas y comparación entre departamentos) usan 2018–2025 completos y no se recalculan al cambiar el rango.</p>
+  </div>
+  <div class="boxc">
+   <h3>2. ¿Dónde priorizar?</h3>
+   <p>Distritos con mayor <strong>necesidad en TB</strong> (índice 1) y mayor <strong>riesgo de disrupción</strong> ante un nuevo evento (índice 2), con pesos iniciales. Los expertos pueden fijar sus propios pesos en la ventana aparte.</p>
+   <label class="chk"><input type="checkbox" id="r-solo"> Solo el departamento elegido arriba</label>
+   <div id="r-pri"></div>
+   <p><a class="lnkbtn" href="expertos.html" target="_blank" rel="noopener">Abrir la ventana de expertos (pesos AHP)</a></p>
+  </div>
+ </section>
+
+ <section class="m" id="m-its" aria-labelledby="h-its">
+  <h2 id="h-its" tabindex="-1">Desplazamiento por dengue</h2>
+  <p>Series de tiempo interrumpidas (2018–2025) por departamento y comparación entre departamentos con y sin epidemia. Una epidemia es un mes con casos de dengue de al menos 3 veces el percentil 90 de 2018–2022 y 50 o más; así cada departamento tiene su propio inicio y fin en 2023 y 2024.</p>
+  <h3>Comparación entre departamentos (efectos fijos de departamento y de mes)</h3><div id="i-did"></div>
+  <h3>Serie interrumpida por departamento</h3>
+  <label for="i-out">Resultado</label><select id="i-out"></select><div id="i-tab"></div>
+  <h3>Establecimientos con mayor caída de sintomáticos identificados</h3>
+  <p class="mute">Establecimientos estables con al menos 300 sintomáticos esperados durante la epidemia; la mayoría no mostró caída.</p><div id="i-est"></div>
+  <h3>Cómo se calculó y cómo leerlo</h3>
+  <ul>
+   <li>Modelo cuasi-Poisson por serie mensual con tendencia suave (spline), estacionalidad, dos periodos de COVID-19 y una variable por epidemia. El contrafactual es el valor esperado sin epidemia; <strong>brecha = esperado − observado</strong>, con intervalo por simulación.</li>
+   <li>Modelos separados para atenciones, sintomáticos identificados (SRI), examinados (SREx) y diagnósticos. No se ajusta por atenciones para el efecto total; «captación» (SRI/atenciones) y «examen» (SREx/SRI) se usan como resultados adicionales.</li>
+   <li>Solo establecimientos que reportan atenciones al menos 6 meses de cada año (4 748 de 8 802), para que la apertura de establecimientos nuevos no simule un aumento.</li>
+   <li>Una caída de diagnósticos puede ser menos detección o menos TB real: con estos datos no se separan. Es una asociación con supuestos, no una prueba de causa.</li>
+  </ul>
+ </section>
+
+ <section class="m" id="m-pri" aria-labelledby="h-pri">
+  <h2 id="h-pri" tabindex="-1">Priorización</h2>
+  <p>Dos índices independientes, cada uno con cuatro criterios en percentiles (0 a 100). Un territorio queda sin índice si le faltan más de un criterio; no se imputan ceros.</p>
+  <div id="p-w"></div>
+  <p><a class="lnkbtn" href="expertos.html" target="_blank" rel="noopener">Abrir la ventana de expertos (pesos AHP, simulaciones y priorización)</a></p>
+  <h3>Departamentos con los pesos iniciales</h3><div id="p-dep"></div>
+  <p class="note">El mapa distrital de ambos índices está en la pestaña Distritos. La brecha de detección solo se estima donde hubo epidemia usable (Áncash, Callao, Ica, La Libertad, Lambayeque, Lima, Piura y Tumbes); en los demás cuenta como 0. Con el ajuste final ningún departamento muestra un déficit global de sintomáticos; la brecha solo distingue a algunos distritos. Varios criterios sociales, de personal y ambientales son departamentales y se asignan a sus distritos.</p>
+ </section>
+
+ <section class="m" id="m-dis" aria-labelledby="h-dis">
+  <h2 id="h-dis" tabindex="-1">Distritos</h2>
+  <p class="mute">Nivel distrital con los 1 891 distritos del país: casos de TB del SIGTB (2023–2025) y casos de dengue de 2026, con población INEI. Es una vista descriptiva: no calcula puntaje multicriterio, porque capacidad sanitaria, nutrición y ENAHO solo existen por departamento.</p>
+  <div class="cols2 mapcols">
+   <div class="boxc">
+    <label for="d-dep">Departamento</label><select id="d-dep"></select>
+    <label for="d-ind">Indicador</label><select id="d-ind"><option value="tbr">Tasa de TB, 2023–2025</option><option value="tbn">Casos de TB, 2023–2025</option><option value="dnr">Tasa de dengue, 2026</option><option value="dnn">Casos de dengue, 2026</option><option value="i1">Índice 1: necesidad en TB</option><option value="i2">Índice 2: riesgo de disrupción</option><option value="l1">Clúster espacial de TB (LISA)</option><option value="l2">Clúster espacial de dengue 2026 (LISA)</option></select>
+    <p class="note" id="d-res"></p>
+    <div id="d-pan" aria-live="polite"></div>
+   </div>
+   <div><div class="cvwrap"><canvas id="d-cv" role="img" aria-label="Mapa de distritos del Perú coloreado por el indicador elegido. Use la tabla de abajo para leer los valores por distrito."></canvas><div id="d-tip" class="tip" hidden></div></div><ul id="d-leg" class="legend"></ul></div>
+  </div>
+  <h3>Distritos con mayor valor</h3>
+  <div id="d-tab"></div>
+  <p class="note">Los conteos de 1 a 4 casos se ocultan («&lt;5») para proteger a las personas y no entran en las tasas; un distrito sin casos se muestra como 0. Las tasas de TB usan los casos notificados de 2023 a 2025 (promedio anual) entre la población INEI de 2024; las de dengue, los casos confirmados y probables de 2026 entre la población de 2026. Atención: en el listado del SIGTB el distrito aparece junto al establecimiento de salud, así que probablemente es el del establecimiento que notifica y no el de residencia (por confirmar con la DPCTB). Los distritos con hospitales de referencia o penales pueden mostrar tasas muy altas. Los límites están simplificados. Las cifras de distritos pequeños son inestables: úselas para ubicar zonas por revisar, no para comparar un distrito con otro.</p>
+ </section>
+
+ <section class="m" id="m-map" aria-labelledby="h-map2">
+  <h2 id="h-map2" tabindex="-1">Mapa</h2>
+  <div class="cols2 mapcols">
+   <div class="boxc">
+    <h3>Capas del mapa</h3>
+    <label for="mtema" class="mute">Color departamental</label>
+    <select id="mtema"><option value="puntaje">Prioridad</option><option value="nbi_valor">Hogares con NBI (%)</option><option value="inundacion_pct_solo_clasificados_2023">Población clasificada expuesta a inundación (%)</option><option value="movimientos_pct_solo_clasificados_2023">Población clasificada expuesta a movimientos en masa (%)</option></select>
+    <fieldset><legend>Ubicaciones</legend>
+     <label class="chk"><input type="checkbox" id="cap-Salud"> Establecimientos de salud</label>
+     <label class="chk"><input type="checkbox" id="cap-Inundación"> Zonas críticas de inundación</label>
+     <label class="chk"><input type="checkbox" id="cap-Movimiento en masa"> Zonas críticas de movimiento en masa</label>
+    </fieldset>
+    <div id="mcuenta"></div>
+    <p class="mute">Seleccione un departamento en el mapa. Los números son grupos de ubicaciones: acérquese eligiendo un departamento y toque un punto para leer el detalle.</p>
+    <div class="acts"><button id="mpais">Ver Perú</button></div>
+    <p class="mute">CENEPRED 2023 · Escenarios de exposición. Los puntos no delimitan áreas inundadas. Fondo: Natural Earth (dominio público): países vecinos, lagos, ríos y ciudades principales.</p>
+   </div>
+   <div><div class="cvwrap"><canvas id="mcv" role="img" aria-label="Mapa del Perú por departamento. Use la lista de territorios de la barra superior para elegir un departamento."></canvas><div id="mtip" class="tip" hidden></div></div><ul id="mmleg" class="legend"></ul><div id="mpop" class="note" hidden></div></div>
+  </div>
+ </section>
+
+ <section class="m" id="m-den" aria-labelledby="h-den">
+  <h2 id="h-den" tabindex="-1">Dengue por semana epidemiológica</h2>
+  <p id="mdtext" class="note"></p>
+  <div id="mdchart"></div>
+  <p class="mute">Confirmados y probables hasta la semana 47 de 2026. La serie prevista comienza el 29 de noviembre y llega a marzo de 2027. Solo hay pronósticos para 19 departamentos con historia modelable. La banda departamental muestra los límites provistos por el modelo.</p>
+ </section>
+
+ <section class="m" id="m-tb" aria-labelledby="h-tb2">
+  <h2 id="h-tb2" tabindex="-1">Continuidad de las actividades de TB</h2>
+  <label for="m-ind" class="mute">Indicador anual</label>
+  <select id="m-ind"><option value="captacion">Captación de sintomáticos por 100 atenciones</option><option value="examen">Sintomáticos examinados (%)</option><option value="contactos">Contactos examinados (%)</option></select>
+  <p id="mttext" class="note"></p>
+  <div id="mtchart"></div>
+  <h3>Dengue en los mismos años</h3>
+  <p id="mdatext" class="mute"></p>
+  <div id="mdachart"></div>
+  <p class="mute">SIGTB obtenido por acceso a información pública, 2018 a 2025; 2025 es preliminar. Contactos: base anterior. Los espacios en la serie indican datos ausentes o en revisión.</p>
+  <h3>Serie mensual del SIGTB</h3>
+  <label for="m-ser" class="mute">Indicador mensual</label>
+  <select id="m-ser"><option value="sri">Sintomáticos respiratorios identificados</option><option value="captacion">Captación por 100 atenciones</option><option value="casos">Casos de TB por mes de diagnóstico</option></select>
+  <div id="mmchart"></div>
+  <div id="mmnota"></div>
+  <h3>Tratamiento y contactos</h3>
+  <div id="mextra"></div>
+  <h3>¿Hay evidencia de desplazamiento?</h3>
+  <p class="big">No se detectó un desplazamiento medible por departamento.</p>
+  <p class="mute">Modelo conjunto de 2018 a 2025 con efectos fijos de territorio y año. Cambio estimado al duplicar uno más la incidencia anual de dengue, en las unidades de cada indicador.</p>
+  <div id="mefec"></div>
+  <p class="note">Los tres intervalos incluyen cero. No se identificó una reducción concluyente ni un umbral causal. Estos resultados conjuntos no estiman el efecto de un departamento individual.</p>
+  <details><summary>Qué controlan los efectos fijos</summary><p>Comparan cada departamento consigo mismo en distintos años y descuentan los cambios que afectan a todo el país en un mismo año (por ejemplo, cambios de registro o de política). Así, el cambio estimado refleja la diferencia en la actividad de TB asociada a más o menos dengue en el mismo departamento. Es una asociación, no una prueba de causa.</p></details>
+ </section>
+
+ <section class="m" id="m-val" aria-labelledby="h-mv">
+  <h2 id="h-mv" tabindex="-1">¿Qué utilidad tuvo anticipar el deterioro?</h2>
+  <p class="note">Evaluación retrospectiva nacional · 2023–2025. El evento es una caída de al menos dos de los tres procesos de TB al año siguiente. Esta pestaña no emite alertas actuales.</p>
+  <div id="mvhist"></div>
+  <h3>Departamentos seleccionados por año</h3>
+  <div class="seg" role="radiogroup" aria-label="Departamentos seleccionados por año"><label class="chk"><input type="radio" name="mk" value="3"> 3</label><label class="chk"><input type="radio" name="mk" value="5" checked> 5</label><label class="chk"><input type="radio" name="mk" value="10"> 10</label></div>
+  <div id="mvcupos"></div>
+  <h3>Recalibración y beneficio neto</h3>
+  <div id="mvcal"></div>
+  <div id="mvdec"></div>
+  <p class="mute">El umbral representa el riesgo mínimo que justificaría actuar. El beneficio descuenta las falsas alertas según ese umbral. Se comparan decisiones hipotéticas, sin estimar costos reales ni beneficios clínicos.</p>
+  <details><summary>Desarrollo del modelo predictivo</summary>
+   {{VALIDACION}}
+  </details>
+ </section>
+
+ <section class="m" id="m-chat" aria-labelledby="h-chat2">
+  <h2 id="h-chat2" tabindex="-1">Chat epidemiológico</h2>
+  <div id="chatslot"></div>
+ </section>
+
+ <section class="m" id="m-eq" aria-labelledby="h-eq">
+  <h2 id="h-eq" tabindex="-1">Equipo</h2>
+  <ul class="list">
+   <li class="par"><span><strong>Mario Gonzalo Chavez Hermosilla</strong><br><span class="mute">Grupo 4 · Capstone</span></span><span class="mute">mario.chavez@upch.pe</span></li>
+   <li class="par"><span><strong>Gabriela Ana Lucia Quiñonez Jimenez</strong><br><span class="mute">Grupo 4 · Capstone</span></span><span class="mute">gabriela.quinonez@upch.pe</span></li>
+   <li class="par"><span><strong>Brandy Jesus Hector Loza Llanque</strong><br><span class="mute">Grupo 4 · Capstone</span></span><span class="mute">brandy.loza@upch.pe</span></li>
+   <li class="par"><span><strong>Cesar Ugarte-Gil</strong><br><span class="mute">Asesor · Director de la UTB, IMTAvH</span></span><span class="mute">cesar.ugarte@upch.pe</span></li>
+  </ul>
+  <p class="mute">Diplomado de Analítica Epidemiológica Avanzada · Universidad Peruana Cayetano Heredia.</p>
+ </section>
+
+ <section class="m" id="m-fue" aria-labelledby="h-fue">
+  <h2 id="h-fue" tabindex="-1">Cómo leer el monitor</h2>
+  <p>Atenciones, sintomáticos respiratorios y casos de TB provienen del SIGTB (acceso a información pública, 2025 preliminar); los contactos, de la base anterior.</p>
+  <p>El corte es fijo. La prioridad observada utiliza dengue de las semanas 44–47 de 2026 y la prospectiva usa las semanas 51–52 de 2026 y 1–2 de 2027. Las tasas de TB usan la población de 2025; las de dengue y personal, la de 2026 (proyecciones por distrito sumadas por departamento, no el Censo 2025). La población de Tumbes está pendiente de validar.</p>
+  <div class="scroll"><table><thead><tr><th scope="col">Dimensión</th><th scope="col">Peso (%)</th><th scope="col">Fuente</th></tr></thead><tbody>
+   <tr><th scope="row">Presión de dengue</th><td>25</td><td>Dengue observado o modelado</td></tr>
+   <tr><th scope="row">Carga de TB</th><td>15</td><td>Casos nuevos 2025</td></tr>
+   <tr><th scope="row">Desempeño de TB</th><td>20</td><td>Tres procesos de TB 2025</td></tr>
+   <tr><th scope="row">Capacidad sanitaria</th><td>15</td><td>Personal del primer nivel 2026</td></tr>
+   <tr><th scope="row">Vulnerabilidad social</th><td>10</td><td>Pobreza y necesidades básicas insatisfechas 2025</td></tr>
+   <tr><th scope="row">Nutrición</th><td>5</td><td>Delgadez 2025, referencial</td></tr>
+   <tr><th scope="row">Exposición ambiental</th><td>10</td><td>CENEPRED 2023, población clasificada</td></tr></tbody></table></div>
+  <p>Se combinan percentiles orientados a mayor vulnerabilidad. La estabilidad indica cuántas veces se conserva un lugar entre los cinco primeros al variar los pesos en 5 000 simulaciones. No es una probabilidad de deterioro.</p>
+  <p>De 33 779 registros de establecimientos, 13 322 carecen de coordenadas y seis no se asociaron a un distrito único. El mapa muestra 20 451 ubicaciones del registro, sin confirmar servicios TB activos. Se excluyeron tres puntos críticos sin distrito único. Los límites departamentales están simplificados.</p>
+  <details open><summary>Cálculo del puntaje</summary>
+   <p>Para cada indicador se calcula el percentil 100 × (rango medio − 1) / (n − 1) entre los territorios elegibles. Captación, examen, contactos y personal se invierten, porque menos es más prioridad. Cada criterio promedia sus indicadores a partes iguales; el puntaje (0 a 100) es la suma de los criterios multiplicados por su peso normalizado. Ningún dato faltante recibe cero: el departamento queda sin puntaje.</p>
+  </details>
+  <details><summary>Simulación de pesos</summary>
+   <p>En cada réplica cada peso se multiplica por un factor uniforme entre 1 − variación y 1 + variación, y se normaliza de nuevo; con esos pesos se vuelve a ordenar a los departamentos. Con 5 000 réplicas se obtiene el intervalo P5–P95 de puestos y el porcentaje de veces que cada departamento queda entre los cinco primeros. Los mismos sorteos se usan para ambos periodos, con semilla fija. No se simulan errores de medición ni el intervalo del pronóstico.</p>
+  </details>
+  <details><summary>Ponderación AHP de expertos</summary>
+   <p>Cada experto compara los siete criterios de dos en dos en una matriz de Saaty (escala de 1 a 9). Los pesos salen del vector propio principal; la razón de consistencia debe ser de 0,10 o menos. El peso del grupo es el promedio de los pesos de cada experto, y luego se simula la variación de los pesos para ver cómo cambia el ranking.</p>
+  </details>
+  <details><summary>Límites</summary>
+   <p>El puntaje es una prioridad relativa, no una probabilidad. La nutrición es referencial. Los pesos no están validados con expertos hasta que se complete la ponderación AHP. La validación retrospectiva es modesta y no sirve para fijar umbrales de intervención. Ocho departamentos no tienen puntaje por falta de datos; eso no significa riesgo bajo. El asistente usa Claude y puede equivocarse: verifique las cifras.</p>
+  </details>
+ </section>

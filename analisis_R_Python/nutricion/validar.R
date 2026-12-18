@@ -1,0 +1,12 @@
+library(data.table)
+p=fread("nutricion/estimaciones.csv")
+stopifnot(nrow(p)==6500,!anyDuplicated(p,by=c("d","anio","indicador","fuente")),all(p[unidad=="%" & !is.na(valor),between(valor,0,100)]))
+a=readxl::read_excel(Sys.glob("03_FGT*")[1],range="A40:N65",col_names=F,.name_repair="unique_quiet")
+v=rbindlist(lapply(2016:2025,function(y)data.table(d=c(1:6,8:14,NA,7,NA,16:25),anio=y,oficial=as.numeric(a[[y-2014]]),cv_oficial=if(y==2025)as.numeric(a[[14]]) else NA_real_)))
+v=merge(v,p[indicador=="pobreza",.(d,departamento,anio,valor,cv)],by=c("d","anio"))
+v[,diferencia:=valor-oficial]
+print(v[,.(max_error=max(abs(diferencia)),max_error_cv=max(abs(cv-cv_oficial))),by=anio])
+fwrite(v,"nutricion/validacion.csv",bom=T)
+print(p[, .N,by=precision])
+print(p[is.na(valor)&is.na(solo_muestra),.N,by=anio])
+print(p[fuente=="ENDES 18-59 Total"&indicador=="obesidad"&anio==2025][order(-valor),.(departamento,valor,cv)][c(1:3,23:25)])

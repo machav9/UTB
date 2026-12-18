@@ -1,0 +1,9 @@
+﻿panel,periodo,filas,campos,clave
+anual,2013–2026,350,98,codigo + anio
+historico_tb,2018–2025,200,98,codigo + anio
+semanal,2015 SE 1–2026 SE 48,15550,35,codigo + anio + se
+prospectivo,2026 SE 35–2027 SE 12,750,19,codigo + anio + se
+insumos_mcda,13 diciembre 2026,25,34,codigo
+sensibilidad,2018–2025,800,14,codigo + anio + version_tb + escenario
+encuestas,2015–2025 según serie,6500,17,codigo + anio + encuesta + indicador
+ambiente,Escenario 2023,50,11,codigo + peligro
